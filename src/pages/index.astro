@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import RoadmapWhiteboard from '../components/RoadmapWhiteboard.astro';
 import CalendarModal from '../components/CalendarModal.astro';
+import NotesModal from '../components/NotesModal.astro';
 import carrerasData from '../data/carreras.json';
 import calendarioData from '../data/calendario.json';
 import type { Carrera } from '../types/carrera';
@@ -20,4 +21,5 @@ const calendario = calendarioData as CalendarioAcademico;
   <Header carreraNombre={carrera.nombre} />
   <RoadmapWhiteboard carrera={carrera} />
   <CalendarModal calendario={calendario} />
+  <NotesModal notas={carrera.notas} carreraNombre={carrera.nombre} />
 </Layout>

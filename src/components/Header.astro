@@ -59,6 +59,19 @@ const { carreraNombre } = Astro.props;
           </button>
         </div>
 
+        <!-- Botón Notas del Plan -->
+        <button
+          id="open-notes-btn"
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:border-unlu-green/50 hover:text-unlu-green active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-unlu-green dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-unlu-green/70 dark:hover:text-emerald-400"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4M12 8h.01"></path>
+          </svg>
+          <span>Notas</span>
+        </button>
+
         <!-- Botón Calendario Académico -->
         <button
           id="open-calendar-btn"
