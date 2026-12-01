@@ -29,9 +29,9 @@ for (const tramo of carrera.tramos) {
 
 <main
   id="roadmap-board"
-  class="whiteboard-surface relative min-h-[calc(100vh-var(--header-height))] overflow-x-clip px-4 py-10 sm:px-6 lg:px-10"
+  class="whiteboard-surface relative min-h-[calc(100vh-var(--header-height))] overflow-x-clip px-2.5 py-6 sm:px-6 sm:py-10 lg:px-10"
 >
-  <div id="board-canvas" class="relative mx-auto max-w-[1280px] space-y-12 pb-20">
+  <div id="board-canvas" class="relative mx-auto max-w-[1280px] space-y-6 pb-40 sm:space-y-12 sm:pb-20">
     <!-- Capa SVG de líneas entre correlativas -->
     <svg
       id="connections-layer"
@@ -79,18 +79,18 @@ for (const tramo of carrera.tramos) {
     </svg>
 
     <!-- 1. Competencias Básicas -->
-    <section class="relative z-10 space-y-4" aria-labelledby="heading-competencias">
-      <div class="flex flex-wrap items-center justify-center gap-2 text-center">
-        <span class="inline-flex items-center rounded-full border border-slate-300 bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
+    <section class="relative z-10 space-y-3 sm:space-y-4" aria-labelledby="heading-competencias">
+      <div class="flex flex-wrap items-center justify-center gap-1.5 text-center sm:gap-2">
+        <span class="inline-flex items-center rounded-full border border-slate-300 bg-white/90 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-700 shadow-2xs sm:px-3 sm:py-1 sm:text-xs dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
           Competencias Básicas
         </span>
-        <span class="text-xs text-slate-500 dark:text-slate-400">
+        <span class="text-[11px] text-slate-500 sm:text-xs dark:text-slate-400">
           Necesarias para acreditar el título
         </span>
       </div>
       <h2 id="heading-competencias" class="sr-only">Competencias Básicas</h2>
 
-      <div class="flex flex-wrap items-stretch justify-center gap-x-6 gap-y-5">
+      <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-stretch sm:justify-center sm:gap-x-6 sm:gap-y-5">
         {carrera.competenciasBasicas.map((comp, idx) => (
           <SubjectCard
             materia={comp}
@@ -108,25 +108,25 @@ for (const tramo of carrera.tramos) {
     {carrera.tramos.map((tramo) => {
       const isAnalista = tramo.id === 'analista';
       return (
-        <section class="relative z-10 space-y-10" aria-labelledby={`heading-tramo-${tramo.id}`}>
+        <section class="relative z-10 space-y-5 sm:space-y-10" aria-labelledby={`heading-tramo-${tramo.id}`}>
           <!-- Divisor del tramo -->
-          <div class="flex items-center gap-4">
+          <div class="flex items-center gap-3 sm:gap-4">
             <div class="h-px flex-1 bg-slate-300/70 dark:bg-slate-700/70"></div>
             <div
               class:list={[
-                'inline-flex items-center gap-2.5 rounded-full border bg-white/95 px-4 py-1.5 shadow-2xs dark:bg-slate-900/95',
+                'inline-flex items-center gap-2 rounded-full border bg-white/95 px-3 py-1 shadow-2xs sm:gap-2.5 sm:px-4 sm:py-1.5 dark:bg-slate-900/95',
                 isAnalista ? 'border-unlu-green/40 dark:border-unlu-green/60' : 'border-unlu-red/35 dark:border-unlu-red/55',
               ]}
             >
               <span
                 class:list={[
-                  'h-2.5 w-2.5 rounded-full',
+                  'h-2 w-2 rounded-full sm:h-2.5 sm:w-2.5',
                   isAnalista ? 'bg-unlu-green' : 'bg-unlu-red',
                 ]}
               ></span>
               <h2
                 id={`heading-tramo-${tramo.id}`}
-                class="text-xs font-bold uppercase tracking-wider text-slate-800 sm:text-sm dark:text-slate-100"
+                class="text-[11px] font-bold uppercase tracking-wider text-slate-800 sm:text-sm dark:text-slate-100"
               >
                 {tramo.titulo}
               </h2>
@@ -135,14 +135,14 @@ for (const tramo of carrera.tramos) {
           </div>
 
           <!-- Cuatrimestres del tramo -->
-          <div class="space-y-10">
+          <div class="space-y-4 sm:space-y-10">
             {tramo.cuatrimestres.map((cuat) => (
               <div
-                class="cuatrimestre-row relative space-y-3"
+                class="cuatrimestre-row relative space-y-2 sm:space-y-3"
                 data-cuatrimestre={String(cuat.numero)}
               >
                 <div class="flex justify-center">
-                  <span class="cuatrimestre-req-banner items-center gap-1.5 rounded-full bg-unlu-red px-3 py-1 text-[11px] font-bold text-white shadow-xs">
+                  <span class="cuatrimestre-req-banner items-center gap-1.5 rounded-full bg-unlu-red px-2.5 py-0.5 text-[10.5px] font-bold text-white shadow-xs sm:px-3 sm:py-1 sm:text-[11px]">
                     <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
                     <span class="cuatrimestre-req-text">
                       {cuat.numero}º cuatrimestre completo requerido para esta actividad
@@ -150,14 +150,14 @@ for (const tramo of carrera.tramos) {
                   </span>
                 </div>
 
-                <div class="relative flex flex-col items-center gap-4 lg:flex-row lg:items-center lg:gap-6">
+                <div class="relative flex flex-col items-center gap-2.5 sm:gap-4 lg:flex-row lg:items-center lg:gap-6">
                   <div class="flex shrink-0 items-center justify-center lg:w-28 lg:justify-end">
-                    <span class="inline-flex items-center rounded-lg border border-slate-200/90 bg-white/90 px-2.5 py-1 text-xs font-bold text-slate-600 shadow-2xs dark:border-slate-700/90 dark:bg-slate-900/90 dark:text-slate-300">
+                    <span class="inline-flex items-center rounded-md border border-slate-200/90 bg-white/90 px-2 py-0.5 text-[11px] font-bold text-slate-600 shadow-2xs sm:rounded-lg sm:px-2.5 sm:py-1 sm:text-xs dark:border-slate-700/90 dark:bg-slate-900/90 dark:text-slate-300">
                       {cuat.numero}º Cuat.
                     </span>
                   </div>
 
-                  <div class="flex flex-1 flex-wrap items-stretch justify-center gap-x-6 gap-y-5 lg:pr-28">
+                  <div class="grid w-full grid-cols-2 gap-2.5 sm:flex sm:flex-1 sm:flex-wrap sm:items-stretch sm:justify-center sm:gap-x-6 sm:gap-y-5 lg:pr-28">
                     {cuat.materias.map((mat, idx) => (
                       <SubjectCard
                         materia={mat}
@@ -175,14 +175,14 @@ for (const tramo of carrera.tramos) {
 
           <!-- Requisitos sin cuatrimestre del tramo -->
           {tramo.requisitosTitulo.length > 0 && (
-            <div class="space-y-4 pt-4">
+            <div class="space-y-3 pt-2 sm:space-y-4 sm:pt-4">
               <div class="flex flex-wrap items-center justify-center gap-2 text-center">
-                <span class="inline-flex items-center rounded-full border border-amber-300 bg-amber-50/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-900 shadow-2xs dark:border-amber-500/45 dark:bg-amber-950/60 dark:text-amber-200">
+                <span class="inline-flex items-center rounded-full border border-amber-300 bg-amber-50/90 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-900 shadow-2xs sm:px-3 sm:py-1 sm:text-xs dark:border-amber-500/45 dark:bg-amber-950/60 dark:text-amber-200">
                   Requisitos para el título de Licenciado
                 </span>
               </div>
 
-              <div class="flex flex-wrap items-stretch justify-center gap-x-6 gap-y-5">
+              <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-stretch sm:justify-center sm:gap-x-6 sm:gap-y-5">
                 {tramo.requisitosTitulo.map((req, idx) => (
                   <SubjectCard
                     materia={req}
@@ -200,6 +200,34 @@ for (const tramo of carrera.tramos) {
       );
     })}
   </div>
+
+  <!-- Panel inferior compacto para mobile al seleccionar una materia -->
+  <aside
+    id="mobile-selection-sheet"
+    aria-label="Correlativas de la materia seleccionada"
+    class="fixed inset-x-2.5 bottom-2.5 z-30 hidden max-h-[42dvh] flex-col overflow-hidden rounded-2xl border border-slate-200/95 bg-white/96 shadow-2xl backdrop-blur-md sm:!hidden dark:border-slate-700/90 dark:bg-slate-900/96"
+  >
+    <div class="flex items-center justify-between gap-2 border-b border-slate-200/80 px-3.5 py-2.5 dark:border-slate-800">
+      <div class="min-w-0">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-unlu-green dark:text-emerald-400">
+          Seleccionada
+        </span>
+        <p id="mobile-sheet-title" class="truncate text-xs font-bold text-slate-900 dark:text-white"></p>
+      </div>
+      <button
+        id="mobile-sheet-close"
+        type="button"
+        aria-label="Limpiar selección"
+        class="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-sheet-body" class="space-y-2.5 overflow-y-auto px-3.5 py-2.5 text-xs"></div>
+  </aside>
 </main>
 
 <script>
@@ -215,6 +243,10 @@ for (const tramo of carrera.tramos) {
     const selectionToolbar = document.getElementById('selection-toolbar');
     const selectionSummary = document.getElementById('selection-summary');
     const clearBtn = document.getElementById('clear-selection-btn');
+    const mobileSheet = document.getElementById('mobile-selection-sheet');
+    const mobileSheetTitle = document.getElementById('mobile-sheet-title');
+    const mobileSheetBody = document.getElementById('mobile-sheet-body');
+    const mobileSheetClose = document.getElementById('mobile-sheet-close');
 
     if (!board || !canvas || !svg || !baseGroup || !activeGroup || !specialGroup) return;
 
@@ -354,6 +386,8 @@ for (const tramo of carrera.tramos) {
         }
         selectionToolbar?.classList.add('hidden');
         selectionToolbar?.classList.remove('flex');
+        mobileSheet?.classList.add('hidden');
+        mobileSheet?.classList.remove('flex');
         scheduleUpdate();
         return;
       }
@@ -456,6 +490,87 @@ for (const tramo of carrera.tramos) {
         selectionToolbar.classList.remove('hidden');
         selectionToolbar.classList.add('flex');
       }
+
+      // Actualizar panel inferior compacto en mobile
+      if (mobileSheet && mobileSheetTitle && mobileSheetBody) {
+        mobileSheetTitle.textContent = selectedCard.dataset.name || '';
+        mobileSheetBody.innerHTML = '';
+
+        const makeChip = (targetId: string, kind: 'prereq' | 'unlocks') => {
+          const targetCard = nodeIdToCard.get(targetId);
+          if (!targetCard) return null;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            kind === 'prereq'
+              ? 'inline-flex cursor-pointer items-center gap-1 rounded-full border border-unlu-red/35 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-900 active:scale-95 dark:border-rose-500/40 dark:bg-rose-950/70 dark:text-rose-100'
+              : 'inline-flex cursor-pointer items-center gap-1 rounded-full border border-amber-400/60 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-950 active:scale-95 dark:border-unlu-yellow/40 dark:bg-amber-950/60 dark:text-amber-100';
+          btn.textContent = targetCard.dataset.name || targetId;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            applySelection(targetId);
+            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          return btn;
+        };
+
+        // Sección Requisitos
+        const reqSection = document.createElement('div');
+        reqSection.className = 'space-y-1.5';
+        const reqLabel = document.createElement('p');
+        reqLabel.className = 'text-[10.5px] font-bold uppercase tracking-wider text-unlu-red dark:text-rose-400';
+        reqLabel.textContent =
+          reqCuat === 'all'
+            ? 'Requisitos'
+            : reqCuat
+              ? `Requisitos (${reqCuat}º cuatrimestre completo)`
+              : `Requisitos (${prereqNodeIds.size})`;
+        reqSection.appendChild(reqLabel);
+
+        const reqList = document.createElement('div');
+        reqList.className = 'flex flex-wrap gap-1.5';
+
+        if (reqCuat === 'all') {
+          const note = document.createElement('span');
+          note.className = 'text-xs font-medium text-slate-600 dark:text-slate-300';
+          note.textContent = 'Requiere todas las actividades académicas aprobadas.';
+          reqList.appendChild(note);
+        } else if (prereqNodeIds.size === 0) {
+          const empty = document.createElement('span');
+          empty.className = 'text-xs text-slate-500 dark:text-slate-400';
+          empty.textContent = reqSpecial || 'Sin correlativas previas.';
+          reqList.appendChild(empty);
+        } else {
+          for (const pid of prereqNodeIds) {
+            const chip = makeChip(pid, 'prereq');
+            if (chip) reqList.appendChild(chip);
+          }
+        }
+        reqSection.appendChild(reqList);
+        mobileSheetBody.appendChild(reqSection);
+
+        // Sección Habilita
+        if (unlockNodeIds.size > 0) {
+          const unlSection = document.createElement('div');
+          unlSection.className = 'space-y-1.5';
+          const unlLabel = document.createElement('p');
+          unlLabel.className = 'text-[10.5px] font-bold uppercase tracking-wider text-amber-700 dark:text-unlu-yellow';
+          unlLabel.textContent = `Habilita (${unlockNodeIds.size})`;
+          unlSection.appendChild(unlLabel);
+
+          const unlList = document.createElement('div');
+          unlList.className = 'flex flex-wrap gap-1.5';
+          for (const uid of unlockNodeIds) {
+            const chip = makeChip(uid, 'unlocks');
+            if (chip) unlList.appendChild(chip);
+          }
+          unlSection.appendChild(unlList);
+          mobileSheetBody.appendChild(unlSection);
+        }
+
+        mobileSheet.classList.remove('hidden');
+        mobileSheet.classList.add('flex');
+      }
     }
 
     for (const card of cards) {
@@ -468,12 +583,16 @@ for (const tramo of carrera.tramos) {
 
     board.addEventListener('click', (event) => {
       const target = event.target as HTMLElement | null;
-      if (target && !target.closest('.subject-card')) {
+      if (target && !target.closest('.subject-card') && !target.closest('#mobile-selection-sheet')) {
         applySelection(null);
       }
     });
 
     clearBtn?.addEventListener('click', () => applySelection(null));
+    mobileSheetClose?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      applySelection(null);
+    });
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && selectedNodeId !== null && !document.querySelector('dialog[open]')) {

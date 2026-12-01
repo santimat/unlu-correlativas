@@ -14,24 +14,24 @@ const { carreraNombre } = Astro.props;
   </div>
 
   <header class="site-header border-b border-slate-200/80 bg-white/88 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/86">
-    <div class="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 py-2 sm:gap-x-6 sm:gap-y-3 sm:px-6 sm:py-3 lg:px-8">
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <span class="inline-flex items-center rounded-md bg-unlu-green px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+          <span class="inline-flex items-center rounded-md bg-unlu-green px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white sm:px-2 sm:text-[11px]">
             UNLu
           </span>
-          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <span class="text-[11px] font-medium text-slate-500 sm:text-xs dark:text-slate-400">
             Roadmap de Correlativas
           </span>
         </div>
-        <h1 class="mt-0.5 truncate text-lg font-bold tracking-tight text-slate-900 sm:text-xl dark:text-slate-50">
+        <h1 class="mt-0.5 truncate text-base font-bold tracking-tight text-slate-900 sm:text-xl dark:text-slate-50">
           {carreraNombre}
         </h1>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-        <!-- Leyenda de relaciones -->
-        <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600 dark:text-slate-300" aria-label="Referencias de colores">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+        <!-- Leyenda de relaciones (visible en tablet/desktop; en mobile se muestra en el panel inferior al seleccionar) -->
+        <div class="hidden flex-wrap items-center gap-3 text-xs font-medium text-slate-600 sm:flex dark:text-slate-300" aria-label="Referencias de colores">
           <span class="inline-flex items-center gap-1.5">
             <span class="h-2.5 w-2.5 rounded-full bg-unlu-green ring-2 ring-unlu-green/25 dark:ring-unlu-green/40"></span>
             Seleccionada
@@ -46,8 +46,8 @@ const { carreraNombre } = Astro.props;
           </span>
         </div>
 
-        <!-- Estado de selección activa + botón limpiar -->
-        <div id="selection-toolbar" class="hidden items-center gap-2 border-l border-slate-200 pl-3 dark:border-slate-700">
+        <!-- Estado de selección activa + botón limpiar (desktop/tablet; en mobile lo maneja el panel inferior) -->
+        <div id="selection-toolbar" class="hidden items-center gap-2 border-l border-slate-200 pl-3 max-sm:!hidden dark:border-slate-700">
           <span id="selection-summary" class="max-w-[240px] truncate text-xs font-semibold text-slate-700 dark:text-slate-200"></span>
           <button
             id="clear-selection-btn"
