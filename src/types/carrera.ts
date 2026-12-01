@@ -35,7 +35,18 @@ export interface Tramo {
 export interface Carrera {
   id: string;
   nombre: string;
+  url?: string | null;
+  pdfPlan?: string | null;
+  planDeEstudios?: string | null;
+  sinTablaEnWeb?: boolean;
   competenciasBasicas: Materia[];
   tramos: Tramo[];
   notas: Record<string, Nota>;
+}
+
+export interface CarreraResumen {
+  id: string;
+  nombre: string;
+  planDeEstudios?: string | null;
+  sinTablaEnWeb?: boolean;
 }

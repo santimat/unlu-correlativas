@@ -25,12 +25,63 @@ for (const tramo of carrera.tramos) {
   }
   collectCorrelatives(tramo.requisitosTitulo);
 }
+
+const hasTableData = !carrera.sinTablaEnWeb && (carrera.tramos.length > 0 || carrera.competenciasBasicas.length > 0);
 ---
 
 <main
   id="roadmap-board"
   class="whiteboard-surface relative min-h-[calc(100vh-var(--header-height))] overflow-x-clip px-2.5 py-6 sm:px-6 sm:py-10 lg:px-10"
 >
+  {!hasTableData ? (
+    <div class="mx-auto flex min-h-[60vh] max-w-xl items-center justify-center">
+      <div class="w-full rounded-2xl border border-slate-200 bg-white/95 p-6 text-center shadow-lg sm:p-8 dark:border-slate-700/80 dark:bg-slate-900/95">
+        <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <path d="M12 12v4M12 18h.01"></path>
+          </svg>
+        </div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white">
+          Plan de estudios sin tabla interactiva
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          El sitio oficial de la UNLu no publica una tabla estructurada de correlativas para <strong>{carrera.nombre}</strong>. Podés consultar el plan directamente en los enlaces oficiales:
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          {carrera.pdfPlan && (
+            <a
+              href={carrera.pdfPlan}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-unlu-red px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-unlu-green"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              <span>Abrir PDF del Plan</span>
+            </a>
+          )}
+          {carrera.url && (
+            <a
+              href={carrera.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-unlu-green px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-unlu-green"
+            >
+              <span>Ver carrera en UNLu</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              </svg>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  ) : (
   <div id="board-canvas" class="relative mx-auto max-w-[1280px] space-y-6 pb-40 sm:space-y-12 sm:pb-20">
     <!-- Capa SVG de líneas entre correlativas -->
     <svg
@@ -79,53 +130,55 @@ for (const tramo of carrera.tramos) {
     </svg>
 
     <!-- 1. Competencias Básicas -->
-    <section class="relative z-10 space-y-3 sm:space-y-4" aria-labelledby="heading-competencias">
-      <div class="flex flex-wrap items-center justify-center gap-1.5 text-center sm:gap-2">
-        <span class="inline-flex items-center rounded-full border border-slate-300 bg-white/90 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-700 shadow-2xs sm:px-3 sm:py-1 sm:text-xs dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
-          Competencias Básicas
-        </span>
-        <span class="text-[11px] text-slate-500 sm:text-xs dark:text-slate-400">
-          Necesarias para acreditar el título
-        </span>
-      </div>
-      <h2 id="heading-competencias" class="sr-only">Competencias Básicas</h2>
+    {carrera.competenciasBasicas.length > 0 && (
+      <section class="relative z-10 space-y-3 sm:space-y-4" aria-labelledby="heading-competencias">
+        <div class="flex flex-wrap items-center justify-center gap-1.5 text-center sm:gap-2">
+          <span class="inline-flex items-center rounded-full border border-slate-300 bg-white/90 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-700 shadow-2xs sm:px-3 sm:py-1 sm:text-xs dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
+            Competencias Básicas
+          </span>
+          <span class="text-[11px] text-slate-500 sm:text-xs dark:text-slate-400">
+            Necesarias para acreditar el título
+          </span>
+        </div>
+        <h2 id="heading-competencias" class="sr-only">Competencias Básicas</h2>
 
-      <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-stretch sm:justify-center sm:gap-x-6 sm:gap-y-5">
-        {carrera.competenciasBasicas.map((comp, idx) => (
-          <SubjectCard
-            materia={comp}
-            nodeId={comp.codigo ?? `comp-${idx}`}
-            notasMap={carrera.notas}
-            variant="competencia"
-            hasIncoming={comp.correlativas.length > 0}
-            hasOutgoing={Boolean(comp.codigo && outgoingCodes.has(comp.codigo))}
-          />
-        ))}
-      </div>
-    </section>
+        <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-stretch sm:justify-center sm:gap-x-6 sm:gap-y-5">
+          {carrera.competenciasBasicas.map((comp, idx) => (
+            <SubjectCard
+              materia={comp}
+              nodeId={`comp-${idx}`}
+              notasMap={carrera.notas}
+              variant="competencia"
+              hasIncoming={comp.correlativas.length > 0}
+              hasOutgoing={Boolean(comp.codigo && outgoingCodes.has(comp.codigo))}
+            />
+          ))}
+        </div>
+      </section>
+    )}
 
-    <!-- 2. Tramos (Analista y Licenciado) -->
-    {carrera.tramos.map((tramo) => {
-      const isAnalista = tramo.id === 'analista';
+    <!-- 2. Tramos -->
+    {carrera.tramos.map((tramo, tramoIdx) => {
+      const isPrimary = tramoIdx % 2 === 0;
       return (
-        <section class="relative z-10 space-y-5 sm:space-y-10" aria-labelledby={`heading-tramo-${tramo.id}`}>
+        <section class="relative z-10 space-y-5 sm:space-y-10" aria-labelledby={`heading-tramo-${tramo.id}-${tramoIdx}`}>
           <!-- Divisor del tramo -->
           <div class="flex items-center gap-3 sm:gap-4">
             <div class="h-px flex-1 bg-slate-300/70 dark:bg-slate-700/70"></div>
             <div
               class:list={[
                 'inline-flex items-center gap-2 rounded-full border bg-white/95 px-3 py-1 shadow-2xs sm:gap-2.5 sm:px-4 sm:py-1.5 dark:bg-slate-900/95',
-                isAnalista ? 'border-unlu-green/40 dark:border-unlu-green/60' : 'border-unlu-red/35 dark:border-unlu-red/55',
+                isPrimary ? 'border-unlu-green/40 dark:border-unlu-green/60' : 'border-unlu-red/35 dark:border-unlu-red/55',
               ]}
             >
               <span
                 class:list={[
                   'h-2 w-2 rounded-full sm:h-2.5 sm:w-2.5',
-                  isAnalista ? 'bg-unlu-green' : 'bg-unlu-red',
+                  isPrimary ? 'bg-unlu-green' : 'bg-unlu-red',
                 ]}
               ></span>
               <h2
-                id={`heading-tramo-${tramo.id}`}
+                id={`heading-tramo-${tramo.id}-${tramoIdx}`}
                 class="text-[11px] font-bold uppercase tracking-wider text-slate-800 sm:text-sm dark:text-slate-100"
               >
                 {tramo.titulo}
@@ -161,9 +214,9 @@ for (const tramo of carrera.tramos) {
                     {cuat.materias.map((mat, idx) => (
                       <SubjectCard
                         materia={mat}
-                        nodeId={mat.codigo ?? `${tramo.id}-c${cuat.numero}-${idx}`}
+                        nodeId={`${tramo.id}-${tramoIdx}-c${cuat.numero}-${idx}`}
                         notasMap={carrera.notas}
-                        hasIncoming={mat.correlativas.length > 0 || mat.requisitoCuatrimestre !== undefined}
+                        hasIncoming={mat.correlativas.length > 0 || mat.requisitoCuatrimestre !== undefined || Boolean(mat.requisitoEspecial)}
                         hasOutgoing={Boolean(mat.codigo && outgoingCodes.has(mat.codigo))}
                       />
                     ))}
@@ -178,7 +231,7 @@ for (const tramo of carrera.tramos) {
             <div class="space-y-3 pt-2 sm:space-y-4 sm:pt-4">
               <div class="flex flex-wrap items-center justify-center gap-2 text-center">
                 <span class="inline-flex items-center rounded-full border border-amber-300 bg-amber-50/90 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-900 shadow-2xs sm:px-3 sm:py-1 sm:text-xs dark:border-amber-500/45 dark:bg-amber-950/60 dark:text-amber-200">
-                  Requisitos para el título de Licenciado
+                  Requisitos · {tramo.titulo}
                 </span>
               </div>
 
@@ -186,10 +239,10 @@ for (const tramo of carrera.tramos) {
                 {tramo.requisitosTitulo.map((req, idx) => (
                   <SubjectCard
                     materia={req}
-                    nodeId={req.codigo ?? `${tramo.id}-req-${idx}`}
+                    nodeId={`${tramo.id}-${tramoIdx}-req-${idx}`}
                     notasMap={carrera.notas}
                     variant="requisito"
-                    hasIncoming={req.correlativas.length > 0 || req.requisitoCuatrimestre !== undefined}
+                    hasIncoming={req.correlativas.length > 0 || req.requisitoCuatrimestre !== undefined || Boolean(req.requisitoEspecial)}
                     hasOutgoing={Boolean(req.codigo && outgoingCodes.has(req.codigo))}
                   />
                 ))}
@@ -200,6 +253,7 @@ for (const tramo of carrera.tramos) {
       );
     })}
   </div>
+  )}
 
   <!-- Panel inferior compacto para mobile al seleccionar una materia -->
   <aside
@@ -252,13 +306,17 @@ for (const tramo of carrera.tramos) {
 
     const cards = Array.from(canvas.querySelectorAll<HTMLButtonElement>('.subject-card'));
     const cuatRows = Array.from(canvas.querySelectorAll<HTMLElement>('.cuatrimestre-row'));
-    const codeToCard = new Map<string, HTMLButtonElement>();
+    const codeToCards = new Map<string, HTMLButtonElement[]>();
     const nodeIdToCard = new Map<string, HTMLButtonElement>();
 
     for (const card of cards) {
       const code = card.dataset.code || '';
       const nodeId = card.dataset.nodeId || '';
-      if (code) codeToCard.set(code, card);
+      if (code) {
+        const list = codeToCards.get(code) ?? [];
+        list.push(card);
+        codeToCards.set(code, list);
+      }
       if (nodeId) nodeIdToCard.set(nodeId, card);
     }
 
@@ -285,23 +343,27 @@ for (const tramo of carrera.tramos) {
       }
 
       for (const fromCode of correlatives) {
-        const fromCard = codeToCard.get(fromCode);
-        if (!fromCard) continue;
+        const fromCards = codeToCards.get(fromCode);
+        if (!fromCards || fromCards.length === 0) continue;
 
-        const path = document.createElementNS(SVG_NS, 'path');
-        path.classList.add('connector-path');
-        path.setAttribute('marker-end', 'url(#arrow-default)');
-        baseGroup.appendChild(path);
+        for (const fromCard of fromCards) {
+          if (fromCard === toCard) continue;
 
-        edges.push({
-          fromCode,
-          toCode,
-          fromNodeId: fromCard.dataset.nodeId || '',
-          toNodeId,
-          fromCard,
-          toCard,
-          path,
-        });
+          const path = document.createElementNS(SVG_NS, 'path');
+          path.classList.add('connector-path');
+          path.setAttribute('marker-end', 'url(#arrow-default)');
+          baseGroup.appendChild(path);
+
+          edges.push({
+            fromCode,
+            toCode,
+            fromNodeId: fromCard.dataset.nodeId || '',
+            toNodeId,
+            fromCard,
+            toCard,
+            path,
+          });
+        }
       }
     }
 

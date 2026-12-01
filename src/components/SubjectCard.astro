@@ -19,6 +19,31 @@ const {
   hasOutgoing = false,
 } = Astro.props;
 
+const ROMAN_TO_NUM: Record<string, number> = {
+  I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12,
+};
+
+function inferReqCuat(m: Materia): string {
+  if (m.requisitoCuatrimestre !== undefined) return String(m.requisitoCuatrimestre);
+  const txt = (m.requisitoEspecial ?? '').trim();
+  if (!txt) return '';
+  if (/^todas\b/i.test(txt)) return 'all';
+
+  // e.g. "VI cuatrimestre regular", "IX cuatrimestre regular", "I al VI Cuatrimestre aprobado"
+  const romanMatch = txt.match(/\b(XII|XI|IX|VIII|VII|VI|IV|V|III|II|I)\s+cuatrimestre/i);
+  if (romanMatch) {
+    const num = ROMAN_TO_NUM[romanMatch[1].toUpperCase()];
+    if (num) return String(num);
+  }
+  const arabicMatch = txt.match(/\b(\d{1,2})\s*(?:º|°|to|ro|do|no)?\s+cuatrimestre/i);
+  if (arabicMatch) {
+    return arabicMatch[1];
+  }
+  return '';
+}
+
+const resolvedReqCuat = inferReqCuat(materia);
+
 const hoursLabelDesktop =
   materia.hsSemanales && materia.hsTotales
     ? `${materia.hsSemanales}h/sem · ${materia.hsTotales}h`
@@ -46,7 +71,7 @@ const variantBorder =
   data-code={materia.codigo ?? ''}
   data-name={materia.nombre}
   data-correlatives={JSON.stringify(materia.correlativas)}
-  data-req-cuat={materia.requisitoCuatrimestre !== undefined ? String(materia.requisitoCuatrimestre) : ''}
+  data-req-cuat={resolvedReqCuat}
   data-req-special={materia.requisitoEspecial ?? ''}
   aria-pressed="false"
 >

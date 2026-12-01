@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import RoadmapWhiteboard from '../components/RoadmapWhiteboard.astro';
+import CalendarModal from '../components/CalendarModal.astro';
+import NotesModal from '../components/NotesModal.astro';
+import planesData from '../data/planes_unlu.json';
+import calendarioData from '../data/calendario.json';
+import type { Carrera, CarreraResumen } from '../types/carrera';
+import type { CalendarioAcademico } from '../types/calendario';
+
+export function getStaticPaths() {
+  const planes = planesData as Carrera[];
+  const carrerasResumen: CarreraResumen[] = planes.map((c) => ({
+    id: c.id,
+    nombre: c.nombre,
+    planDeEstudios: c.planDeEstudios,
+    sinTablaEnWeb: c.sinTablaEnWeb,
+  }));
+
+  return planes.map((carrera) => ({
+    params: { id: carrera.id },
+    props: { carrera, carrerasResumen },
+  }));
+}
+
+interface Props {
+  carrera: Carrera;
+  carrerasResumen: CarreraResumen[];
+}
+
+const { carrera, carrerasResumen } = Astro.props;
+const calendario = calendarioData as CalendarioAcademico;
+---
+
+<Layout
+  title={`${carrera.nombre} · Roadmap de Correlativas`}
+  description={`Mapa interactivo de materias correlativas de ${carrera.nombre} (UNLu). Consultá requisitos por cuatrimestre, materias que habilita cada asignatura, el PDF oficial del plan y el calendario académico 2026.`}
+>
+  <Header carrera={carrera} carreras={carrerasResumen} />
+  <RoadmapWhiteboard carrera={carrera} />
+  <CalendarModal calendario={calendario} />
+  {Object.keys(carrera.notas ?? {}).length > 0 && (
+    <NotesModal notas={carrera.notas} carreraNombre={carrera.nombre} />
+  )}
+</Layout>
