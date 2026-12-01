@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import RoadmapWhiteboard from '../components/RoadmapWhiteboard.astro';
+import carrerasData from '../data/carreras.json';
+import type { Carrera } from '../types/carrera';
+
+const carreras = carrerasData as Carrera[];
+const carrera = carreras[0];
+---
+
+<Layout title={`${carrera.nombre} · Roadmap de Correlativas`}>
+  <Header carreraNombre={carrera.nombre} />
+  <RoadmapWhiteboard carrera={carrera} />
+</Layout>

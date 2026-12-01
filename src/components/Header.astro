@@ -1,0 +1,166 @@
+---
+interface Props {
+  carreraNombre: string;
+}
+
+const { carreraNombre } = Astro.props;
+---
+
+<div class="site-header-wrapper">
+  <div class="flex h-1 w-full" aria-hidden="true">
+    <span class="flex-1 bg-unlu-green"></span>
+    <span class="flex-1 bg-unlu-yellow"></span>
+    <span class="flex-1 bg-unlu-red"></span>
+  </div>
+
+  <header class="site-header border-b border-slate-200/80 bg-white/88 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/86">
+    <div class="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center rounded-md bg-unlu-green px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+            UNLu
+          </span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+            Roadmap de Correlativas
+          </span>
+        </div>
+        <h1 class="mt-0.5 truncate text-lg font-bold tracking-tight text-slate-900 sm:text-xl dark:text-slate-50">
+          {carreraNombre}
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <!-- Leyenda de relaciones -->
+        <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600 dark:text-slate-300" aria-label="Referencias de colores">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-unlu-green ring-2 ring-unlu-green/25 dark:ring-unlu-green/40"></span>
+            Seleccionada
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-unlu-red ring-2 ring-unlu-red/20 dark:ring-unlu-red/35"></span>
+            Requisitos
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-unlu-yellow ring-2 ring-amber-500/40 dark:ring-unlu-yellow/35"></span>
+            Habilita
+          </span>
+        </div>
+
+        <!-- Estado de selección activa + botón limpiar -->
+        <div id="selection-toolbar" class="hidden items-center gap-2 border-l border-slate-200 pl-3 dark:border-slate-700">
+          <span id="selection-summary" class="max-w-[240px] truncate text-xs font-semibold text-slate-700 dark:text-slate-200"></span>
+          <button
+            id="clear-selection-btn"
+            type="button"
+            class="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-unlu-green dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800"
+          >
+            Limpiar
+            <kbd class="hidden rounded bg-slate-100 px-1 text-[10px] font-medium text-slate-500 sm:inline dark:bg-slate-800 dark:text-slate-400">Esc</kbd>
+          </button>
+        </div>
+
+        <!-- Selector de tema (Sistema / Claro / Oscuro) -->
+        <div
+          class="inline-flex items-center rounded-lg border border-slate-200/90 bg-slate-100/80 p-0.5 dark:border-slate-800 dark:bg-slate-900/90"
+          role="group"
+          aria-label="Tema de color"
+        >
+          <button
+            type="button"
+            data-theme-option="system"
+            aria-pressed="true"
+            title="Seguir preferencia del sistema"
+            class="theme-btn inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-600 transition hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-unlu-green aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow-2xs dark:text-slate-400 dark:hover:text-slate-100 dark:aria-pressed:bg-slate-800 dark:aria-pressed:text-white"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <path d="M8 21h8M12 17v4"></path>
+            </svg>
+            <span class="hidden sm:inline">Sistema</span>
+          </button>
+          <button
+            type="button"
+            data-theme-option="light"
+            aria-pressed="false"
+            title="Tema claro"
+            class="theme-btn inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-600 transition hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-unlu-green aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow-2xs dark:text-slate-400 dark:hover:text-slate-100 dark:aria-pressed:bg-slate-800 dark:aria-pressed:text-white"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span class="sr-only sm:not-sr-only">Claro</span>
+          </button>
+          <button
+            type="button"
+            data-theme-option="dark"
+            aria-pressed="false"
+            title="Tema oscuro"
+            class="theme-btn inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-600 transition hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-unlu-green aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow-2xs dark:text-slate-400 dark:hover:text-slate-100 dark:aria-pressed:bg-slate-800 dark:aria-pressed:text-white"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span class="sr-only sm:not-sr-only">Oscuro</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<script>
+  const STORAGE_KEY = 'color-scheme';
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.theme-btn'));
+
+  function getStoredTheme(): 'light' | 'dark' | 'system' {
+    try {
+      const val = localStorage.getItem(STORAGE_KEY);
+      if (val === 'light' || val === 'dark') return val;
+    } catch {
+      // ignore storage errors
+    }
+    return 'system';
+  }
+
+  function applyTheme(mode: 'light' | 'dark' | 'system', persist = true) {
+    if (meta) {
+      meta.content = mode === 'system' ? 'light dark' : mode;
+    }
+
+    if (persist) {
+      try {
+        if (mode === 'system') {
+          localStorage.removeItem(STORAGE_KEY);
+        } else {
+          localStorage.setItem(STORAGE_KEY, mode);
+        }
+      } catch {
+        // still applied to DOM even if storage is blocked
+      }
+    }
+
+    for (const btn of buttons) {
+      const option = btn.dataset.themeOption;
+      btn.setAttribute('aria-pressed', String(option === mode));
+    }
+  }
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      const option = btn.dataset.themeOption;
+      if (option === 'light' || option === 'dark' || option === 'system') {
+        applyTheme(option, true);
+      }
+    });
+  }
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY) {
+      applyTheme(getStoredTheme(), false);
+    }
+  });
+
+  applyTheme(getStoredTheme(), false);
+</script>

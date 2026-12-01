@@ -1,0 +1,500 @@
+---
+import type { Carrera } from '../types/carrera';
+import SubjectCard from './SubjectCard.astro';
+
+interface Props {
+  carrera: Carrera;
+}
+
+const { carrera } = Astro.props;
+
+// Precompute which subject codes have at least one dependent subject
+const outgoingCodes = new Set<string>();
+const collectCorrelatives = (list: { correlativas: string[] }[]) => {
+  for (const item of list) {
+    for (const code of item.correlativas) {
+      outgoingCodes.add(code);
+    }
+  }
+};
+
+collectCorrelatives(carrera.competenciasBasicas);
+for (const tramo of carrera.tramos) {
+  for (const cuat of tramo.cuatrimestres) {
+    collectCorrelatives(cuat.materias);
+  }
+  collectCorrelatives(tramo.requisitosTitulo);
+}
+---
+
+<main
+  id="roadmap-board"
+  class="whiteboard-surface relative min-h-[calc(100vh-var(--header-height))] overflow-x-clip px-4 py-10 sm:px-6 lg:px-10"
+>
+  <div id="board-canvas" class="relative mx-auto max-w-[1280px] space-y-12 pb-20">
+    <!-- Capa SVG de líneas entre correlativas -->
+    <svg
+      id="connections-layer"
+      class="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
+      aria-hidden="true"
+    >
+      <defs>
+        <marker
+          id="arrow-default"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--connector-default)" fill-opacity="0.5"></path>
+        </marker>
+        <marker
+          id="arrow-prereq"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--connector-prereq)"></path>
+        </marker>
+        <marker
+          id="arrow-unlocks"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--connector-unlocks)"></path>
+        </marker>
+      </defs>
+      <g id="connections-base"></g>
+      <g id="connections-active"></g>
+      <g id="connections-special"></g>
+    </svg>
+
+    <!-- 1. Competencias Básicas -->
+    <section class="relative z-10 space-y-4" aria-labelledby="heading-competencias">
+      <div class="flex flex-wrap items-center justify-center gap-2 text-center">
+        <span class="inline-flex items-center rounded-full border border-slate-300 bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
+          Competencias Básicas
+        </span>
+        <span class="text-xs text-slate-500 dark:text-slate-400">
+          Necesarias para acreditar el título
+        </span>
+      </div>
+      <h2 id="heading-competencias" class="sr-only">Competencias Básicas</h2>
+
+      <div class="flex flex-wrap items-stretch justify-center gap-x-6 gap-y-5">
+        {carrera.competenciasBasicas.map((comp, idx) => (
+          <SubjectCard
+            materia={comp}
+            nodeId={comp.codigo ?? `comp-${idx}`}
+            notasMap={carrera.notas}
+            variant="competencia"
+            hasIncoming={comp.correlativas.length > 0}
+            hasOutgoing={Boolean(comp.codigo && outgoingCodes.has(comp.codigo))}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- 2. Tramos (Analista y Licenciado) -->
+    {carrera.tramos.map((tramo) => {
+      const isAnalista = tramo.id === 'analista';
+      return (
+        <section class="relative z-10 space-y-10" aria-labelledby={`heading-tramo-${tramo.id}`}>
+          <!-- Divisor del tramo -->
+          <div class="flex items-center gap-4">
+            <div class="h-px flex-1 bg-slate-300/70 dark:bg-slate-700/70"></div>
+            <div
+              class:list={[
+                'inline-flex items-center gap-2.5 rounded-full border bg-white/95 px-4 py-1.5 shadow-2xs dark:bg-slate-900/95',
+                isAnalista ? 'border-unlu-green/40 dark:border-unlu-green/60' : 'border-unlu-red/35 dark:border-unlu-red/55',
+              ]}
+            >
+              <span
+                class:list={[
+                  'h-2.5 w-2.5 rounded-full',
+                  isAnalista ? 'bg-unlu-green' : 'bg-unlu-red',
+                ]}
+              ></span>
+              <h2
+                id={`heading-tramo-${tramo.id}`}
+                class="text-xs font-bold uppercase tracking-wider text-slate-800 sm:text-sm dark:text-slate-100"
+              >
+                {tramo.titulo}
+              </h2>
+            </div>
+            <div class="h-px flex-1 bg-slate-300/70 dark:bg-slate-700/70"></div>
+          </div>
+
+          <!-- Cuatrimestres del tramo -->
+          <div class="space-y-10">
+            {tramo.cuatrimestres.map((cuat) => (
+              <div
+                class="cuatrimestre-row relative space-y-3"
+                data-cuatrimestre={String(cuat.numero)}
+              >
+                <div class="flex justify-center">
+                  <span class="cuatrimestre-req-banner items-center gap-1.5 rounded-full bg-unlu-red px-3 py-1 text-[11px] font-bold text-white shadow-xs">
+                    <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+                    <span class="cuatrimestre-req-text">
+                      {cuat.numero}º cuatrimestre completo requerido para esta actividad
+                    </span>
+                  </span>
+                </div>
+
+                <div class="relative flex flex-col items-center gap-4 lg:flex-row lg:items-center lg:gap-6">
+                  <div class="flex shrink-0 items-center justify-center lg:w-28 lg:justify-end">
+                    <span class="inline-flex items-center rounded-lg border border-slate-200/90 bg-white/90 px-2.5 py-1 text-xs font-bold text-slate-600 shadow-2xs dark:border-slate-700/90 dark:bg-slate-900/90 dark:text-slate-300">
+                      {cuat.numero}º Cuat.
+                    </span>
+                  </div>
+
+                  <div class="flex flex-1 flex-wrap items-stretch justify-center gap-x-6 gap-y-5 lg:pr-28">
+                    {cuat.materias.map((mat, idx) => (
+                      <SubjectCard
+                        materia={mat}
+                        nodeId={mat.codigo ?? `${tramo.id}-c${cuat.numero}-${idx}`}
+                        notasMap={carrera.notas}
+                        hasIncoming={mat.correlativas.length > 0 || mat.requisitoCuatrimestre !== undefined}
+                        hasOutgoing={Boolean(mat.codigo && outgoingCodes.has(mat.codigo))}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Requisitos sin cuatrimestre del tramo -->
+          {tramo.requisitosTitulo.length > 0 && (
+            <div class="space-y-4 pt-4">
+              <div class="flex flex-wrap items-center justify-center gap-2 text-center">
+                <span class="inline-flex items-center rounded-full border border-amber-300 bg-amber-50/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-900 shadow-2xs dark:border-amber-500/45 dark:bg-amber-950/60 dark:text-amber-200">
+                  Requisitos para el título de Licenciado
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-stretch justify-center gap-x-6 gap-y-5">
+                {tramo.requisitosTitulo.map((req, idx) => (
+                  <SubjectCard
+                    materia={req}
+                    nodeId={req.codigo ?? `${tramo.id}-req-${idx}`}
+                    notasMap={carrera.notas}
+                    variant="requisito"
+                    hasIncoming={req.correlativas.length > 0 || req.requisitoCuatrimestre !== undefined}
+                    hasOutgoing={Boolean(req.codigo && outgoingCodes.has(req.codigo))}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      );
+    })}
+  </div>
+</main>
+
+<script>
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function initRoadmap() {
+    const board = document.getElementById('roadmap-board');
+    const canvas = document.getElementById('board-canvas');
+    const svg = document.getElementById('connections-layer');
+    const baseGroup = document.getElementById('connections-base');
+    const activeGroup = document.getElementById('connections-active');
+    const specialGroup = document.getElementById('connections-special');
+    const selectionToolbar = document.getElementById('selection-toolbar');
+    const selectionSummary = document.getElementById('selection-summary');
+    const clearBtn = document.getElementById('clear-selection-btn');
+
+    if (!board || !canvas || !svg || !baseGroup || !activeGroup || !specialGroup) return;
+
+    const cards = Array.from(canvas.querySelectorAll<HTMLButtonElement>('.subject-card'));
+    const cuatRows = Array.from(canvas.querySelectorAll<HTMLElement>('.cuatrimestre-row'));
+    const codeToCard = new Map<string, HTMLButtonElement>();
+    const nodeIdToCard = new Map<string, HTMLButtonElement>();
+
+    for (const card of cards) {
+      const code = card.dataset.code || '';
+      const nodeId = card.dataset.nodeId || '';
+      if (code) codeToCard.set(code, card);
+      if (nodeId) nodeIdToCard.set(nodeId, card);
+    }
+
+    interface Edge {
+      fromCode: string;
+      toCode: string;
+      fromNodeId: string;
+      toNodeId: string;
+      fromCard: HTMLButtonElement;
+      toCard: HTMLButtonElement;
+      path: SVGPathElement;
+    }
+
+    const edges: Edge[] = [];
+
+    for (const toCard of cards) {
+      const toCode = toCard.dataset.code || '';
+      const toNodeId = toCard.dataset.nodeId || '';
+      let correlatives: string[] = [];
+      try {
+        correlatives = JSON.parse(toCard.dataset.correlatives || '[]');
+      } catch {
+        correlatives = [];
+      }
+
+      for (const fromCode of correlatives) {
+        const fromCard = codeToCard.get(fromCode);
+        if (!fromCard) continue;
+
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.classList.add('connector-path');
+        path.setAttribute('marker-end', 'url(#arrow-default)');
+        baseGroup.appendChild(path);
+
+        edges.push({
+          fromCode,
+          toCode,
+          fromNodeId: fromCard.dataset.nodeId || '',
+          toNodeId,
+          fromCard,
+          toCard,
+          path,
+        });
+      }
+    }
+
+    let selectedNodeId: string | null = null;
+    let activeSpecialSources: HTMLElement[] = [];
+
+    function renderSpecialConnectors() {
+      specialGroup!.innerHTML = '';
+      if (!selectedNodeId || activeSpecialSources.length === 0) return;
+
+      const selectedCard = nodeIdToCard.get(selectedNodeId);
+      if (!selectedCard) return;
+
+      const canvasRect = canvas!.getBoundingClientRect();
+      const toRect = selectedCard.getBoundingClientRect();
+      const x2 = toRect.left - canvasRect.left + toRect.width / 2;
+      const y2 = toRect.top - canvasRect.top;
+
+      for (const row of activeSpecialSources) {
+        const fromRect = row.getBoundingClientRect();
+        const x1 = fromRect.left - canvasRect.left + fromRect.width / 2;
+        const y1 = fromRect.bottom - canvasRect.top;
+
+        const verticalGap = Math.abs(y2 - y1);
+        const curveOffset = Math.max(48, Math.min(200, verticalGap * 0.45));
+
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.classList.add('connector-path-special');
+        path.setAttribute('marker-end', 'url(#arrow-prereq)');
+        path.setAttribute(
+          'd',
+          `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${(y1 + curveOffset).toFixed(1)}, ${x2.toFixed(1)} ${(y2 - curveOffset).toFixed(1)}, ${x2.toFixed(1)} ${(y2 - 2).toFixed(1)}`,
+        );
+        specialGroup!.appendChild(path);
+      }
+    }
+
+    function updatePositions() {
+      const canvasRect = canvas!.getBoundingClientRect();
+      svg!.setAttribute('viewBox', `0 0 ${canvasRect.width} ${canvasRect.height}`);
+
+      for (const edge of edges) {
+        const fromRect = edge.fromCard.getBoundingClientRect();
+        const toRect = edge.toCard.getBoundingClientRect();
+
+        const x1 = fromRect.left - canvasRect.left + fromRect.width / 2;
+        const y1 = fromRect.bottom - canvasRect.top;
+        const x2 = toRect.left - canvasRect.left + toRect.width / 2;
+        const y2 = toRect.top - canvasRect.top;
+
+        const verticalGap = Math.abs(y2 - y1);
+        const curveOffset = Math.max(44, Math.min(180, verticalGap * 0.45));
+
+        const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${(y1 + curveOffset).toFixed(1)}, ${x2.toFixed(1)} ${(y2 - curveOffset).toFixed(1)}, ${x2.toFixed(1)} ${(y2 - 2).toFixed(1)}`;
+        edge.path.setAttribute('d', d);
+      }
+
+      renderSpecialConnectors();
+    }
+
+    function clearCuatrimestreHighlights() {
+      activeSpecialSources = [];
+      specialGroup!.innerHTML = '';
+      for (const row of cuatRows) {
+        delete row.dataset.rowState;
+      }
+    }
+
+    function applySelection(nodeId: string | null) {
+      selectedNodeId = nodeId;
+      clearCuatrimestreHighlights();
+
+      if (!nodeId) {
+        for (const card of cards) {
+          delete card.dataset.state;
+          card.setAttribute('aria-pressed', 'false');
+        }
+        for (const edge of edges) {
+          delete edge.path.dataset.state;
+          edge.path.setAttribute('marker-end', 'url(#arrow-default)');
+          baseGroup!.appendChild(edge.path);
+        }
+        selectionToolbar?.classList.add('hidden');
+        selectionToolbar?.classList.remove('flex');
+        scheduleUpdate();
+        return;
+      }
+
+      const selectedCard = nodeIdToCard.get(nodeId);
+      if (!selectedCard) return;
+
+      const selectedCode = selectedCard.dataset.code || '';
+      const reqCuat = selectedCard.dataset.reqCuat || '';
+      const reqSpecial = selectedCard.dataset.reqSpecial || '';
+      const prereqNodeIds = new Set<string>();
+      const unlockNodeIds = new Set<string>();
+
+      for (const edge of edges) {
+        if (edge.toNodeId === nodeId) {
+          prereqNodeIds.add(edge.fromNodeId);
+        }
+        if (selectedCode && edge.fromCode === selectedCode) {
+          unlockNodeIds.add(edge.toNodeId);
+        }
+      }
+
+      // Requisitos que abarcan un cuatrimestre completo o todas las actividades
+      if (reqCuat === 'all') {
+        for (const card of cards) {
+          const id = card.dataset.nodeId || '';
+          if (id && id !== nodeId) {
+            prereqNodeIds.add(id);
+          }
+        }
+        for (const row of cuatRows) {
+          row.dataset.rowState = 'required';
+          const textEl = row.querySelector('.cuatrimestre-req-text');
+          if (textEl) {
+            textEl.textContent = `${row.dataset.cuatrimestre}º cuatrimestre requerido (todas las actividades académicas)`;
+          }
+        }
+      } else if (reqCuat) {
+        const matchingRows = cuatRows.filter((row) => row.dataset.cuatrimestre === reqCuat);
+        activeSpecialSources = matchingRows;
+
+        for (const row of matchingRows) {
+          row.dataset.rowState = 'required';
+          const textEl = row.querySelector('.cuatrimestre-req-text');
+          if (textEl) {
+            textEl.textContent = `${reqCuat}º cuatrimestre completo necesario${reqSpecial ? ` · ${reqSpecial}` : ''}`;
+          }
+          const rowCards = row.querySelectorAll<HTMLButtonElement>('.subject-card');
+          for (const rc of rowCards) {
+            if (rc.dataset.nodeId) prereqNodeIds.add(rc.dataset.nodeId);
+          }
+        }
+      }
+
+      for (const card of cards) {
+        const id = card.dataset.nodeId || '';
+        if (id === nodeId) {
+          card.dataset.state = 'selected';
+          card.setAttribute('aria-pressed', 'true');
+        } else if (prereqNodeIds.has(id)) {
+          card.dataset.state = 'prereq';
+          card.setAttribute('aria-pressed', 'false');
+        } else if (unlockNodeIds.has(id)) {
+          card.dataset.state = 'unlocks';
+          card.setAttribute('aria-pressed', 'false');
+        } else {
+          card.dataset.state = 'dimmed';
+          card.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      for (const edge of edges) {
+        if (edge.toNodeId === nodeId) {
+          edge.path.dataset.state = 'prereq';
+          edge.path.setAttribute('marker-end', 'url(#arrow-prereq)');
+          activeGroup!.appendChild(edge.path);
+        } else if (selectedCode && edge.fromCode === selectedCode) {
+          edge.path.dataset.state = 'unlocks';
+          edge.path.setAttribute('marker-end', 'url(#arrow-unlocks)');
+          activeGroup!.appendChild(edge.path);
+        } else {
+          edge.path.dataset.state = 'dimmed';
+          edge.path.setAttribute('marker-end', 'url(#arrow-default)');
+          baseGroup!.appendChild(edge.path);
+        }
+      }
+
+      // Recalculate after row banners become visible (may shift layout slightly)
+      scheduleUpdate();
+
+      if (selectionToolbar && selectionSummary) {
+        const name = selectedCard.dataset.name || '';
+        if (reqCuat === 'all') {
+          selectionSummary.textContent = `${name} (todas las actividades)`;
+        } else if (reqCuat) {
+          selectionSummary.textContent = `${name} (${reqCuat}º cuat. completo)`;
+        } else {
+          selectionSummary.textContent = `${name} (${prereqNodeIds.size} req · ${unlockNodeIds.size} hab)`;
+        }
+        selectionToolbar.classList.remove('hidden');
+        selectionToolbar.classList.add('flex');
+      }
+    }
+
+    for (const card of cards) {
+      card.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const id = card.dataset.nodeId || null;
+        applySelection(selectedNodeId === id ? null : id);
+      });
+    }
+
+    board.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (target && !target.closest('.subject-card')) {
+        applySelection(null);
+      }
+    });
+
+    clearBtn?.addEventListener('click', () => applySelection(null));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && selectedNodeId !== null) {
+        applySelection(null);
+      }
+    });
+
+    let rafId = 0;
+    const scheduleUpdate = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updatePositions);
+    };
+
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    resizeObserver.observe(canvas);
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('load', scheduleUpdate);
+    document.fonts?.ready.then(scheduleUpdate);
+
+    scheduleUpdate();
+  }
+
+  initRoadmap();
+</script>

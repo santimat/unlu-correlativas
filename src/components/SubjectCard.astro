@@ -1,0 +1,119 @@
+---
+import type { Materia, Nota } from '../types/carrera';
+
+interface Props {
+  materia: Materia;
+  nodeId: string;
+  notasMap: Record<string, Nota>;
+  variant?: 'default' | 'competencia' | 'requisito';
+  hasIncoming?: boolean;
+  hasOutgoing?: boolean;
+}
+
+const {
+  materia,
+  nodeId,
+  notasMap,
+  variant = 'default',
+  hasIncoming = false,
+  hasOutgoing = false,
+} = Astro.props;
+
+const hoursLabel =
+  materia.hsSemanales && materia.hsTotales
+    ? `${materia.hsSemanales}h/sem · ${materia.hsTotales}h`
+    : materia.hsTotales
+      ? `${materia.hsTotales}h totales`
+      : null;
+
+const variantBorder =
+  variant === 'competencia'
+    ? 'border-slate-300/90 border-dashed dark:border-slate-600/90'
+    : variant === 'requisito'
+      ? 'border-amber-300/90 dark:border-amber-500/45'
+      : 'border-slate-200/95 dark:border-slate-700/85';
+---
+
+<button
+  type="button"
+  class:list={[
+    'subject-card group relative z-10 flex w-full max-w-[240px] min-w-[200px] cursor-pointer flex-col justify-between rounded-xl border bg-white p-3.5 text-left shadow-xs sm:w-[224px] dark:bg-slate-900/95',
+    variantBorder,
+  ]}
+  data-node-id={nodeId}
+  data-code={materia.codigo ?? ''}
+  data-name={materia.nombre}
+  data-correlatives={JSON.stringify(materia.correlativas)}
+  data-req-cuat={materia.requisitoCuatrimestre !== undefined ? String(materia.requisitoCuatrimestre) : ''}
+  data-req-special={materia.requisitoEspecial ?? ''}
+  aria-pressed="false"
+>
+  {hasIncoming && (
+    <span
+      class="pointer-events-none absolute -top-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-white bg-slate-300 transition-colors group-data-[state=selected]:bg-unlu-green group-data-[state=unlocks]:bg-amber-500 dark:border-slate-900 dark:bg-slate-600 dark:group-data-[state=unlocks]:bg-unlu-yellow"
+      aria-hidden="true"
+    ></span>
+  )}
+
+  <div class="flex w-full items-center justify-between gap-2">
+    <span class="inline-flex items-center rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+      {materia.codigo ?? 'OPT'}
+    </span>
+
+    <div class="flex items-center gap-1">
+      <span class="relation-badge relation-badge-selected items-center rounded-full bg-unlu-green px-2 py-0.5 text-[10px] font-bold text-white">
+        Seleccionada
+      </span>
+      <span class="relation-badge relation-badge-prereq items-center rounded-full bg-unlu-red px-2 py-0.5 text-[10px] font-bold text-white">
+        Requisito
+      </span>
+      <span class="relation-badge relation-badge-unlocks items-center rounded-full bg-unlu-yellow px-2 py-0.5 text-[10px] font-bold text-slate-900">
+        Habilita
+      </span>
+      {hoursLabel && (
+        <span class="text-[11px] font-medium text-slate-400 group-data-[state=selected]:hidden group-data-[state=prereq]:hidden group-data-[state=unlocks]:hidden dark:text-slate-400">
+          {hoursLabel}
+        </span>
+      )}
+    </div>
+  </div>
+
+  <h3 class="mt-2 text-[13.5px] font-semibold leading-snug text-slate-900 dark:text-slate-100">
+    {materia.nombre}
+  </h3>
+
+  {(materia.requisitoEspecial || materia.notas.length > 0) && (
+    <div class="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 border-t border-slate-100 pt-2 dark:border-slate-800">
+      {materia.requisitoEspecial ? (
+        <span class="inline-flex items-center rounded bg-amber-50 px-1.5 py-0.5 text-[10.5px] font-medium text-amber-800 ring-1 ring-amber-200/80 dark:bg-amber-950/60 dark:text-amber-200 dark:ring-amber-500/35">
+          {materia.requisitoEspecial}
+        </span>
+      ) : (
+        <span></span>
+      )}
+
+      {materia.notas.length > 0 && (
+        <div class="flex flex-wrap items-center gap-1">
+          {materia.notas.map((n) => {
+            const nota = notasMap[String(n)];
+            return (
+              <span
+                class="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-slate-100 px-1 text-[10px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                title={nota ? `Nota ${n}: ${nota.texto}` : `Nota ${n}`}
+              >
+                {n}
+              </span>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  )}
+
+  {hasOutgoing && (
+    <span
+      class="pointer-events-none absolute -bottom-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-white bg-slate-300 transition-colors group-data-[state=selected]:bg-unlu-green group-data-[state=prereq]:bg-unlu-red dark:border-slate-900 dark:bg-slate-600"
+      aria-hidden="true"
+    ></span>
+  )}
+</button>

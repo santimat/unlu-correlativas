@@ -1,0 +1,505 @@
+[
+  {
+    "id": "licenciatura-sistemas-informacion",
+    "nombre": "Licenciatura en Sistemas de Información",
+    "competenciasBasicas": [
+      {
+        "codigo": "19054",
+        "nombre": "Competencias Básicas en Informática",
+        "correlativas": [],
+        "requisitoEspecial": null,
+        "hsSemanales": null,
+        "hsTotales": null,
+        "notas": [2, 7]
+      },
+      {
+        "codigo": "39553",
+        "nombre": "Competencias Básicas en Idioma Inglés (equivalente a niveles I y II)",
+        "correlativas": [],
+        "requisitoEspecial": null,
+        "hsSemanales": null,
+        "hsTotales": null,
+        "notas": [2]
+      },
+      {
+        "codigo": "14026",
+        "nombre": "Taller Introductorio de Interpretación de Problemas",
+        "correlativas": [],
+        "requisitoEspecial": null,
+        "hsSemanales": 8,
+        "hsTotales": 48,
+        "notas": [3]
+      }
+    ],
+    "tramos": [
+      {
+        "id": "analista",
+        "titulo": "Analista Programador/a Universitario/a",
+        "cuatrimestres": [
+          {
+            "numero": 1,
+            "materias": [
+              {
+                "codigo": "11271",
+                "nombre": "Introducción a la Programación",
+                "correlativas": [],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              },
+              {
+                "codigo": "13014",
+                "nombre": "Matemática Básica",
+                "correlativas": [],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": []
+              },
+              {
+                "codigo": "21256",
+                "nombre": "Introducción a los Sistemas de Información",
+                "correlativas": [],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "materias": [
+              {
+                "codigo": "11274",
+                "nombre": "Programación Estructurada",
+                "correlativas": ["11271"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              },
+              {
+                "codigo": "11256",
+                "nombre": "Sistemas de Información 1",
+                "correlativas": ["21256"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              },
+              {
+                "codigo": "41407",
+                "nombre": "Organización de Computadoras",
+                "correlativas": ["13014"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              },
+              {
+                "codigo": "13021",
+                "nombre": "Álgebra Lineal y Geometría",
+                "correlativas": ["13014"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": []
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "materias": [
+              {
+                "codigo": "11275",
+                "nombre": "Estructuras de Datos y Algoritmos I",
+                "correlativas": ["13014", "11274"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              },
+              {
+                "codigo": "11258",
+                "nombre": "Sistemas de Información 2",
+                "correlativas": ["11256"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              },
+              {
+                "codigo": "13022",
+                "nombre": "Análisis Matemático 1",
+                "correlativas": ["13014"],
+                "requisitoEspecial": null,
+                "hsSemanales": 8,
+                "hsTotales": 128,
+                "notas": []
+              },
+              {
+                "codigo": "41426",
+                "nombre": "Arquitectura de Computadoras",
+                "correlativas": ["11271", "41407"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              }
+            ]
+          },
+          {
+            "numero": 4,
+            "materias": [
+              {
+                "codigo": "11276",
+                "nombre": "Programación Orientada a Objetos",
+                "correlativas": ["11275"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              },
+              {
+                "codigo": "13923",
+                "nombre": "Análisis Matemático 2",
+                "correlativas": ["13022"],
+                "requisitoEspecial": null,
+                "hsSemanales": 8,
+                "hsTotales": 128,
+                "notas": []
+              },
+              {
+                "codigo": "11259",
+                "nombre": "Sistemas de Información 3",
+                "correlativas": ["11258"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              },
+              {
+                "codigo": "11410",
+                "nombre": "Sistemas Operativos",
+                "correlativas": ["41426", "11274"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              }
+            ]
+          },
+          {
+            "numero": 5,
+            "materias": [
+              {
+                "codigo": "11083",
+                "nombre": "Estadística y Probabilidad",
+                "correlativas": ["19054", "13022"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              },
+              {
+                "codigo": "14027",
+                "nombre": "Fundamentos de Redes de Datos",
+                "correlativas": ["11410"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              },
+              {
+                "codigo": "11286",
+                "nombre": "Programación en Ambiente Web",
+                "correlativas": ["11276", "11410"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              },
+              {
+                "codigo": "11277",
+                "nombre": "Bases de Datos Relacionales",
+                "correlativas": ["11256", "11275", "11410"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              }
+            ]
+          },
+          {
+            "numero": 6,
+            "materias": [
+              {
+                "codigo": "21279",
+                "nombre": "Gestión de Soluciones Innovadoras",
+                "correlativas": ["11258"],
+                "requisitoEspecial": null,
+                "hsSemanales": 3,
+                "hsTotales": 48,
+                "notas": []
+              },
+              {
+                "codigo": "11287",
+                "nombre": "Seminario de Integración Profesional",
+                "correlativas": ["11259", "11277", "11286"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": []
+              }
+            ]
+          }
+        ],
+        "requisitosTitulo": []
+      },
+      {
+        "id": "licenciado",
+        "titulo": "Licenciado/a en Sistemas de Información",
+        "cuatrimestres": [
+          {
+            "numero": 6,
+            "materias": [
+              {
+                "codigo": "11278",
+                "nombre": "Bases de Datos Distribuidas",
+                "correlativas": ["14027", "11277"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              },
+              {
+                "codigo": "14028",
+                "nombre": "Matemática Computacional",
+                "correlativas": ["13923", "11083"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": []
+              }
+            ]
+          },
+          {
+            "numero": 7,
+            "materias": [
+              {
+                "codigo": "14029",
+                "nombre": "Administración de Redes",
+                "correlativas": ["14027", "14028"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              },
+              {
+                "codigo": "14030",
+                "nombre": "Estructuras de Datos y Algoritmos 2",
+                "correlativas": ["11275", "14028"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": []
+              },
+              {
+                "codigo": "14031",
+                "nombre": "Teoría de la Computación",
+                "correlativas": ["14028", "11275"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              },
+              {
+                "codigo": "11260",
+                "nombre": "Sistemas de Información 4",
+                "correlativas": ["11259"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              }
+            ]
+          },
+          {
+            "numero": 8,
+            "materias": [
+              {
+                "codigo": "11288",
+                "nombre": "Gestión de Datos Masivos",
+                "correlativas": ["11278", "14027", "11083"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              },
+              {
+                "codigo": "14032",
+                "nombre": "Diseño Avanzado de Software",
+                "correlativas": ["14030", "11277"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              },
+              {
+                "codigo": "41429",
+                "nombre": "Sistemas Distribuidos y Programación Paralela",
+                "correlativas": ["14029", "11286"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              },
+              {
+                "codigo": "14034",
+                "nombre": "Modelos de decisión y optimización",
+                "correlativas": ["14028", "14030"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": []
+              }
+            ]
+          },
+          {
+            "numero": 9,
+            "materias": [
+              {
+                "codigo": "11292",
+                "nombre": "Seguridad Informática",
+                "correlativas": ["14029", "11260"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              },
+              {
+                "codigo": "11289",
+                "nombre": "Inteligencia Artificial",
+                "correlativas": ["13021", "11083", "14030"],
+                "requisitoEspecial": null,
+                "hsSemanales": 6,
+                "hsTotales": 96,
+                "notas": [7]
+              },
+              {
+                "codigo": "14033",
+                "nombre": "Bases de Datos Textuales",
+                "correlativas": ["11288"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              }
+            ]
+          },
+          {
+            "numero": 10,
+            "materias": [
+              {
+                "codigo": "21258",
+                "nombre": "Gestión de Proyectos",
+                "correlativas": ["21279"],
+                "requisitoEspecial": null,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": [7]
+              },
+              {
+                "codigo": "21257",
+                "nombre": "Aspectos Profesionales y Sociales",
+                "correlativas": ["21279"],
+                "requisitoEspecial": null,
+                "hsSemanales": 3,
+                "hsTotales": 48,
+                "notas": []
+              },
+              {
+                "codigo": "11091",
+                "nombre": "Taller de Tesina",
+                "correlativas": [],
+                "requisitoEspecial": "9no cuatrimestre regular",
+                "requisitoCuatrimestre": 9,
+                "hsSemanales": 4,
+                "hsTotales": 64,
+                "notas": []
+              }
+            ]
+          }
+        ],
+        "requisitosTitulo": [
+          {
+            "codigo": "11293",
+            "nombre": "Prácticas Socio-Técnico-Culturales",
+            "correlativas": [],
+            "requisitoEspecial": "6to cuatrimestre regular",
+            "requisitoCuatrimestre": 6,
+            "hsSemanales": null,
+            "hsTotales": 80,
+            "notas": []
+          },
+          {
+            "codigo": null,
+            "nombre": "Actividades Optativas",
+            "correlativas": [],
+            "requisitoEspecial": "6to cuatrimestre regular + Correlativas específicas de la actividad académica",
+            "requisitoCuatrimestre": 6,
+            "hsSemanales": null,
+            "hsTotales": 150,
+            "notas": [4, 5, 6, 7]
+          },
+          {
+            "codigo": "11294",
+            "nombre": "Tesina de Grado",
+            "correlativas": [],
+            "requisitoEspecial": "Todas las actividades académicas",
+            "requisitoCuatrimestre": "all",
+            "hsSemanales": null,
+            "hsTotales": 120,
+            "notas": []
+          }
+        ]
+      }
+    ],
+    "notas": {
+      "1": {
+        "texto": "Correlatividad: asignatura en condición de regular para cursar y aprobada para aprobar o promocionar."
+      },
+      "2": {
+        "texto": "Las Competencias Básicas en idioma e informática deberán acreditarse para iniciar el tramo de Licenciatura."
+      },
+      "3": {
+        "texto": "El Taller Introductorio de Interpretación de Problemas se dictará durante el segundo cuatrimestre del año anterior al año de ingreso, en un formato no intensivo entre los meses de octubre y diciembre para los inscriptos hasta ese momento, y en un formato intensivo durante el mes de febrero."
+      },
+      "4": {
+        "texto": "Los estudiantes deberán cursar actividades optativas hasta completar las ciento cincuenta (150) horas reloj. Podrán tomar cursos de las diferentes áreas en función de sus intereses o en función del tema elegido para la posterior realización de su Tesina de Grado."
+      },
+      "5": {
+        "texto": "Independientemente de las áreas y actividades académicas aquí enumeradas, la Comisión Plan de Estudios podrá incorporar nuevos espacios curriculares y áreas en función de las necesidades y la evolución de la disciplina. Las actividades académicas podrán definir correlativas específicas, las cuales se informarán al momento de la creación a partir del programa de las mismas."
+      },
+      "6": {
+        "texto": "Para cursar las asignaturas optativas I, II y III el estudiante deberá haber aprobado todas las asignaturas correspondientes al ciclo Analista Programador/a Universitario/a."
+      },
+      "7": {
+        "texto": "Quienes acrediten la aprobación de estas actividades académicas podrán obtener la certificación de las Diplomaturas Intracurriculares de la carrera de Lic. en Sistemas de Información. Podrán solicitar la certificación académica al correo titulos@unlu.edu.ar",
+        "enlaces": [
+          {
+            "titulo": "RES HCS 726/24",
+            "url": "https://www.planesdeestudio.unlu.edu.ar/sites/www.planesdeestudio.unlu.edu.ar/files/site/17-SCAN/RES%20HCS%20726-24.pdf"
+          },
+          {
+            "titulo": "Trayectos Diplomatura 1714",
+            "url": "https://www.unlu.edu.ar/doc/trayectos-diplomatura-1714.pdf"
+          }
+        ],
+        "contacto": "titulos@unlu.edu.ar"
+      }
+    }
+  }
+]
