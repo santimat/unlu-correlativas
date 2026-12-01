@@ -13,7 +13,10 @@ const carrera = carreras[0];
 const calendario = calendarioData as CalendarioAcademico;
 ---
 
-<Layout title={`${carrera.nombre} · Roadmap de Correlativas`}>
+<Layout
+  title={`${carrera.nombre} · Roadmap de Correlativas`}
+  description={`Mapa interactivo de materias correlativas de ${carrera.nombre} (UNLu). Consultá requisitos por cuatrimestre, materias que habilita cada asignatura y el calendario académico 2026.`}
+>
   <Header carreraNombre={carrera.nombre} />
   <RoadmapWhiteboard carrera={carrera} />
   <CalendarModal calendario={calendario} />
