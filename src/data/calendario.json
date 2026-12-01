@@ -1,0 +1,256 @@
+{
+  "anio": 2026,
+  "titulo": "Calendario Académico 2026",
+  "eventos": [
+    {
+      "id": "receso-2026",
+      "actividad": "Receso Institucional 2026 (Académico y Administrativo)",
+      "fechasTexto": "Desde el primer día hábil del mes de Enero de 2026 al 31/01/26",
+      "categoria": "receso",
+      "rangos": [{ "inicio": "2026-01-02", "fin": "2026-01-31" }]
+    },
+    {
+      "id": "insc-exam-comp-feb-2026",
+      "actividad": "Inscripción a exámenes complementarios 2025 (Febrero de 2026)",
+      "fechasTexto": "02/02/26 al 26/02/26",
+      "categoria": "examenes",
+      "rangos": [{ "inicio": "2026-02-02", "fin": "2026-02-26" }]
+    },
+    {
+      "id": "turno-exam-comp-feb-2026",
+      "actividad": "Turno de exámenes complementarios 2025 (Febrero de 2026)",
+      "fechasTexto": "09/02/26 al 28/02/26",
+      "categoria": "examenes",
+      "rangos": [{ "inicio": "2026-02-09", "fin": "2026-02-28" }]
+    },
+    {
+      "id": "talleres-intro-aspirantes-2026",
+      "actividad": "Aspirantes 2026 - Cursado de Talleres Introductorios",
+      "fechasTexto": "02/02/26 al 27/02/26",
+      "categoria": "talleres",
+      "rangos": [{ "inicio": "2026-02-02", "fin": "2026-02-27" }]
+    },
+    {
+      "id": "insc-1c-ccc-2026",
+      "actividad": "Inscripción en Asignaturas 1° cuatrimestre sólo Aspirantes de Carreras con modalidad a Distancia 2026 (CCC)",
+      "fechasTexto": "23/02/26 al 27/02/26",
+      "categoria": "inscripciones",
+      "rangos": [{ "inicio": "2026-02-23", "fin": "2026-02-27" }]
+    },
+    {
+      "id": "insc-1c-regulares-2026",
+      "actividad": "Inscripción en Asignaturas 1° cuatrimestre de Aspirantes 2026 y Estudiantes Regulares",
+      "fechasTexto": "26/02/26 al 05/03/26",
+      "categoria": "inscripciones",
+      "rangos": [{ "inicio": "2026-02-26", "fin": "2026-03-05" }]
+    },
+    {
+      "id": "insc-1c-pef-2026",
+      "actividad": "Inscripción en Asignaturas 1° cuatrimestre de Aspirantes y Estudiantes del Profesorado en Educación Física",
+      "fechasTexto": "02/03/26 al 05/03/26",
+      "categoria": "inscripciones",
+      "rangos": [{ "inicio": "2026-03-02", "fin": "2026-03-05" }]
+    },
+    {
+      "id": "cambios-carrera-1c-2026",
+      "actividad": "Período para solicitar Cambios de Carrera y/o Simultaneidades para el 1° C/2026.",
+      "fechasTexto": "Febrero de 2026",
+      "categoria": "tramites",
+      "rangos": [{ "inicio": "2026-02-01", "fin": "2026-02-28" }]
+    },
+    {
+      "id": "desarrollo-1c-2026",
+      "actividad": "Desarrollo del 1er. Cuatrimestre 2026",
+      "fechasTexto": "09/03/26 al 27/06/26",
+      "categoria": "cursada",
+      "destacado": true,
+      "rangos": [{ "inicio": "2026-03-09", "fin": "2026-06-27" }]
+    },
+    {
+      "id": "insc-mayores-25-2027",
+      "actividad": "Inscripción Aspirantes a Carreras de Grado y Pregrado - Mayores de 25 años sin estudios secundarios completos Cohorte 2027",
+      "fechasTexto": "15/04/26 al 31/08/26",
+      "categoria": "inscripciones",
+      "rangos": [{ "inicio": "2026-04-15", "fin": "2026-08-31" }]
+    },
+    {
+      "id": "equivalencias-2c-2026",
+      "actividad": "Período para solicitar equivalencias de ésta u otras Universidades para el 2° C./2026",
+      "fechasTexto": "Abril - Mayo",
+      "categoria": "tramites",
+      "rangos": [{ "inicio": "2026-04-01", "fin": "2026-05-31" }]
+    },
+    {
+      "id": "insc-exam-mayo-2026",
+      "actividad": "Inscripción Turno extraordinario de Exámenes de Mayo 2026",
+      "fechasTexto": "04/05/26 al 14/05/26",
+      "categoria": "examenes",
+      "rangos": [{ "inicio": "2026-05-04", "fin": "2026-05-14" }]
+    },
+    {
+      "id": "turno-exam-mayo-2026",
+      "actividad": "Turno extraordinario de Exámenes de Mayo 2026",
+      "fechasTexto": "11/05/26 al 16/05/26",
+      "categoria": "examenes",
+      "rangos": [{ "inicio": "2026-05-11", "fin": "2026-05-16" }]
+    },
+    {
+      "id": "cambios-carrera-2c-2026",
+      "actividad": "Período para solicitar Cambio de Carrera y/o Simultaneidades. Comienza cursado en 2° C/2026",
+      "fechasTexto": "Junio de 2026",
+      "categoria": "tramites",
+      "rangos": [{ "inicio": "2026-06-01", "fin": "2026-06-30" }]
+    },
+    {
+      "id": "insc-talleres-regulares-2026",
+      "actividad": "Inscripción para el cursado de los Talleres Introductorios para estudiantes regulares (Recursantes/Ingresantes 2026)",
+      "fechasTexto": "15/06/26 al 18/06/26",
+      "categoria": "talleres",
+      "rangos": [{ "inicio": "2026-06-15", "fin": "2026-06-18" }]
+    },
+    {
+      "id": "cursado-talleres-regulares-2026",
+      "actividad": "Cursado de Talleres (Recursantes/Ingresantes 2026)",
+      "fechasTexto": "22/06/26 al 17/07/26",
+      "categoria": "talleres",
+      "rangos": [{ "inicio": "2026-06-22", "fin": "2026-07-17" }]
+    },
+    {
+      "id": "insc-exam-jul-ago-2026",
+      "actividad": "Inscripción a exámenes Julio-Agosto 2026",
+      "fechasTexto": "29/06/26 al 06/08/26",
+      "categoria": "examenes",
+      "rangos": [{ "inicio": "2026-06-29", "fin": "2026-08-06" }]
+    },
+    {
+      "id": "turno-exam-jul-ago-2026",
+      "actividad": "Turno de Exámenes Julio-Agosto 2026",
+      "fechasTexto": "06/07/26 al 18/07/26 y del 03/08/26 al 08/08/26",
+      "categoria": "examenes",
+      "rangos": [
+        { "inicio": "2026-07-06", "fin": "2026-07-18" },
+        { "inicio": "2026-08-03", "fin": "2026-08-08" }
+      ]
+    },
+    {
+      "id": "receso-invierno-2026",
+      "actividad": "Receso Institucional de Invierno (Académico y Administrativo)",
+      "fechasTexto": "20/07/26 al 31/07/26",
+      "categoria": "receso",
+      "rangos": [{ "inicio": "2026-07-20", "fin": "2026-07-31" }]
+    },
+    {
+      "id": "insc-asignaturas-2c-2026",
+      "actividad": "Inscripción en Asignaturas 2° C/2026",
+      "fechasTexto": "03/08/26 al 10/08/26",
+      "categoria": "inscripciones",
+      "rangos": [{ "inicio": "2026-08-03", "fin": "2026-08-10" }]
+    },
+    {
+      "id": "desarrollo-2c-2026",
+      "actividad": "Desarrollo 2do. Cuatrimestre 2026",
+      "fechasTexto": "17/08/26 al 05/12/26",
+      "categoria": "cursada",
+      "destacado": true,
+      "rangos": [{ "inicio": "2026-08-17", "fin": "2026-12-05" }]
+    },
+    {
+      "id": "insc-aspirantes-2027-general",
+      "actividad": "Inscripción de aspirantes para el año 2027 (excepto para la Carrera de Profesorado en Educación Física) y presentación de equivalencias externas cohorte 2027",
+      "fechasTexto": "15/10/2026 al 15/02/2027",
+      "categoria": "inscripciones",
+      "rangos": [{ "inicio": "2026-10-15", "fin": "2027-02-15" }]
+    },
+    {
+      "id": "insc-aspirantes-2027-pef",
+      "actividad": "Inscripción de aspirantes para el año 2027 para la Carrera de Profesorado en Educación Física y presentación de equivalencias externas cohorte 2027",
+      "fechasTexto": "15/10/2026 al 30/11/2026",
+      "categoria": "inscripciones",
+      "rangos": [{ "inicio": "2026-10-15", "fin": "2026-11-30" }]
+    },
+    {
+      "id": "insc-aspirantes-2027-ccc",
+      "actividad": "Inscripción de aspirantes para el año 2027 para Carreras con modalidad a distancia (CCC)",
+      "fechasTexto": "15/10/2026 - fecha de cierre a definir por la CPE",
+      "categoria": "inscripciones",
+      "rangos": [{ "inicio": "2026-10-15", "fin": null }]
+    },
+    {
+      "id": "insc-exam-sept-2026",
+      "actividad": "Inscripción Turno extraordinario de Exámenes de Septiembre 2026",
+      "fechasTexto": "21/09/26 al 01/10/26",
+      "categoria": "examenes",
+      "rangos": [{ "inicio": "2026-09-21", "fin": "2026-10-01" }]
+    },
+    {
+      "id": "turno-exam-sept-2026",
+      "actividad": "Turno extraordinario de Exámenes de Septiembre 2026",
+      "fechasTexto": "28/09/26 al 03/10/26",
+      "categoria": "examenes",
+      "rangos": [{ "inicio": "2026-09-28", "fin": "2026-10-03" }]
+    },
+    {
+      "id": "equivalencias-1c-2027",
+      "actividad": "Período para solicitar equivalencias de ésta u otras Universidades para el 1° Cuatrimestre 2027",
+      "fechasTexto": "Septiembre-Octubre",
+      "categoria": "tramites",
+      "rangos": [{ "inicio": "2026-09-01", "fin": "2026-10-31" }]
+    },
+    {
+      "id": "entrega-analiticos-2026",
+      "actividad": "Plazo de entrega de Certificados Analíticos y/o Títulos para Ingresantes 2026",
+      "fechasTexto": "30/10/2026",
+      "categoria": "tramites",
+      "rangos": [{ "inicio": "2026-10-30", "fin": "2026-10-30" }]
+    },
+    {
+      "id": "cambios-carrera-1c-2027",
+      "actividad": "Período para solicitar Cambio de Carrera y/o Simultaneidades. Comienza Cursado 1° Cuatrimestre 2027",
+      "fechasTexto": "Noviembre de 2026",
+      "categoria": "tramites",
+      "rangos": [{ "inicio": "2026-11-01", "fin": "2026-11-30" }]
+    },
+    {
+      "id": "insc-talleres-aspirantes-2027",
+      "actividad": "Inscripción a Talleres Introductorios, aspirantes 2027 (Vía Web)",
+      "fechasTexto": "01/12/26 al 18/12/26",
+      "categoria": "talleres",
+      "rangos": [{ "inicio": "2026-12-01", "fin": "2026-12-18" }]
+    },
+    {
+      "id": "insc-exam-dic-2026",
+      "actividad": "Inscripción a exámenes finales de Diciembre 2026",
+      "fechasTexto": "07/12/26 al 21/12/26",
+      "categoria": "examenes",
+      "rangos": [{ "inicio": "2026-12-07", "fin": "2026-12-21" }]
+    },
+    {
+      "id": "turno-exam-dic-2026",
+      "actividad": "Turno de exámenes finales de Diciembre 2026",
+      "fechasTexto": "10/12/26 al 23/12/26",
+      "categoria": "examenes",
+      "rangos": [{ "inicio": "2026-12-10", "fin": "2026-12-23" }]
+    },
+    {
+      "id": "receso-2027",
+      "actividad": "Receso Institucional 2027 (Académico y Administrativo)",
+      "fechasTexto": "Desde el primer día hábil del mes de Enero de 2027 al 31/01/27",
+      "categoria": "receso",
+      "rangos": [{ "inicio": "2027-01-04", "fin": "2027-01-31" }]
+    },
+    {
+      "id": "insc-exam-ord-feb-2027",
+      "actividad": "Inscripción a exámenes ordinarios 2026 (Febrero de 2027)",
+      "fechasTexto": "01/02/27 al 25/02/27",
+      "categoria": "examenes",
+      "rangos": [{ "inicio": "2027-02-01", "fin": "2027-02-25" }]
+    },
+    {
+      "id": "turno-exam-ord-feb-2027",
+      "actividad": "Turno de exámenes ordinarios 2026 (Febrero de 2027)",
+      "fechasTexto": "08/02/27 al 27/02/27",
+      "categoria": "examenes",
+      "rangos": [{ "inicio": "2027-02-08", "fin": "2027-02-27" }]
+    }
+  ]
+}

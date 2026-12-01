@@ -1,0 +1,512 @@
+---
+import type { CalendarioAcademico } from '../types/calendario';
+
+interface Props {
+  calendario: CalendarioAcademico;
+}
+
+const { calendario } = Astro.props;
+
+const categorias = [
+  { id: 'all', label: 'Todas', dot: 'bg-slate-400' },
+  { id: 'cursada', label: 'Cursada', dot: 'bg-unlu-green' },
+  { id: 'examenes', label: 'Exámenes', dot: 'bg-unlu-red' },
+  { id: 'inscripciones', label: 'Inscripciones', dot: 'bg-sky-500' },
+  { id: 'talleres', label: 'Talleres', dot: 'bg-amber-500' },
+  { id: 'tramites', label: 'Trámites', dot: 'bg-violet-500' },
+  { id: 'receso', label: 'Receso', dot: 'bg-slate-500' },
+] as const;
+---
+
+<dialog
+  id="academic-calendar-dialog"
+  {...({ closedby: 'any' } as Record<string, string>)}
+  aria-labelledby="calendar-dialog-title"
+  class="m-auto max-h-[90dvh] w-[min(96vw,1040px)] overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100"
+>
+  <div class="flex max-h-[90dvh] flex-col">
+    <!-- Franja UNLu -->
+    <div class="flex h-1 w-full shrink-0" aria-hidden="true">
+      <span class="flex-1 bg-unlu-green"></span>
+      <span class="flex-1 bg-unlu-yellow"></span>
+      <span class="flex-1 bg-unlu-red"></span>
+    </div>
+
+    <!-- Header del modal -->
+    <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+      <div>
+        <h2 id="calendar-dialog-title" class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+          {calendario.titulo}
+        </h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Enero 2026 – Febrero 2027 · Universidad Nacional de Luján
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Switch Mensual / Listado -->
+        <div
+          class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800"
+          role="group"
+          aria-label="Modo de visualización del calendario"
+        >
+          <button
+            type="button"
+            data-cal-view="month"
+            aria-pressed="true"
+            class="cal-view-btn cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold text-slate-600 transition aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow-2xs dark:text-slate-300 dark:aria-pressed:bg-slate-900 dark:aria-pressed:text-white"
+          >
+            Mensual
+          </button>
+          <button
+            type="button"
+            data-cal-view="list"
+            aria-pressed="false"
+            class="cal-view-btn cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold text-slate-600 transition aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow-2xs dark:text-slate-300 dark:aria-pressed:bg-slate-900 dark:aria-pressed:text-white"
+          >
+            Listado ({calendario.eventos.length})
+          </button>
+        </div>
+
+        <form method="dialog">
+          <button
+            type="submit"
+            aria-label="Cerrar calendario académico"
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-unlu-green dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Filtros por categoría -->
+    <div class="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-slate-200/80 bg-slate-50/70 px-5 py-2.5 dark:border-slate-800 dark:bg-slate-950/50">
+      {categorias.map((cat) => (
+        <button
+          type="button"
+          data-cal-cat={cat.id}
+          aria-pressed={cat.id === 'all' ? 'true' : 'false'}
+          class="cal-cat-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:border-slate-300 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-unlu-green aria-pressed:border-unlu-green aria-pressed:bg-unlu-green aria-pressed:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600 dark:aria-pressed:border-unlu-green dark:aria-pressed:bg-unlu-green dark:aria-pressed:text-white"
+        >
+          {cat.id !== 'all' && <span class={`h-2 w-2 rounded-full ${cat.dot}`}></span>}
+          {cat.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Contenido scrolleable -->
+    <div class="min-h-0 flex-1 overflow-y-auto p-5">
+      <!-- Vista Mensual -->
+      <div id="cal-month-view" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Grilla mensual -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-950/50">
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <button
+                id="cal-prev-month"
+                type="button"
+                aria-label="Mes anterior"
+                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+              </button>
+
+              <div class="flex items-center gap-2">
+                <h3 id="cal-month-label" class="text-sm font-bold capitalize text-slate-900 dark:text-white"></h3>
+                <button
+                  id="cal-today-btn"
+                  type="button"
+                  class="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                >
+                  Hoy
+                </button>
+              </div>
+
+              <button
+                id="cal-next-month"
+                type="button"
+                aria-label="Mes siguiente"
+                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="mb-2 grid grid-cols-7 text-center text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+              <span>Lu</span>
+              <span>Ma</span>
+              <span>Mi</span>
+              <span>Ju</span>
+              <span>Vi</span>
+              <span>Sá</span>
+              <span>Do</span>
+            </div>
+
+            <div id="cal-days-grid" class="grid grid-cols-7 gap-1"></div>
+          </div>
+
+          <p class="mt-2.5 text-[11px] text-slate-500 dark:text-slate-400">
+            Tocá un día para filtrar las actividades activas en esa fecha.
+          </p>
+        </div>
+
+        <!-- Eventos del mes o día seleccionado -->
+        <div class="space-y-3 lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 id="cal-events-heading" class="text-sm font-bold text-slate-800 dark:text-slate-100"></h4>
+            <button
+              id="cal-clear-day"
+              type="button"
+              class="hidden cursor-pointer text-xs font-semibold text-unlu-green hover:underline dark:text-emerald-400"
+            >
+              Ver todo el mes
+            </button>
+          </div>
+          <div id="cal-month-events" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Vista Listado Completo -->
+      <div id="cal-list-view" class="hidden space-y-2.5"></div>
+    </div>
+  </div>
+</dialog>
+
+<script id="calendario-data" type="application/json" set:html={JSON.stringify(calendario.eventos)}></script>
+
+<script>
+  import type { CategoriaCalendario, EventoCalendario } from '../types/calendario';
+
+  const MONTHS_ES = [
+    'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+    'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre',
+  ];
+
+  const MIN_YM = 2026 * 12 + 0; // Enero 2026
+  const MAX_YM = 2027 * 12 + 1; // Febrero 2027
+
+  const CATEGORY_META: Record<CategoriaCalendario, { label: string; dot: string; badge: string }> = {
+    cursada: {
+      label: 'Cursada',
+      dot: 'bg-unlu-green',
+      badge: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-200',
+    },
+    examenes: {
+      label: 'Exámenes',
+      dot: 'bg-unlu-red',
+      badge: 'bg-rose-100 text-rose-900 dark:bg-rose-950/80 dark:text-rose-200',
+    },
+    inscripciones: {
+      label: 'Inscripciones',
+      dot: 'bg-sky-500',
+      badge: 'bg-sky-100 text-sky-900 dark:bg-sky-950/80 dark:text-sky-200',
+    },
+    talleres: {
+      label: 'Talleres',
+      dot: 'bg-amber-500',
+      badge: 'bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-200',
+    },
+    tramites: {
+      label: 'Trámites',
+      dot: 'bg-violet-500',
+      badge: 'bg-violet-100 text-violet-900 dark:bg-violet-950/80 dark:text-violet-200',
+    },
+    receso: {
+      label: 'Receso',
+      dot: 'bg-slate-500',
+      badge: 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200',
+    },
+  };
+
+  function toIsoDate(year: number, month: number, day: number): string {
+    return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  }
+
+  function eventMatchesDate(ev: EventoCalendario, iso: string): boolean {
+    return ev.rangos.some((r) => {
+      if (!r.fin) return iso === r.inicio;
+      return iso >= r.inicio && iso <= r.fin;
+    });
+  }
+
+  function eventMatchesMonth(ev: EventoCalendario, year: number, month: number): boolean {
+    const startOfMonth = toIsoDate(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0).getDate();
+    const endOfMonth = toIsoDate(year, month, lastDay);
+
+    return ev.rangos.some((r) => {
+      const end = r.fin ?? r.inicio;
+      return r.inicio <= endOfMonth && end >= startOfMonth;
+    });
+  }
+
+  function initCalendarModal() {
+    const dialog = document.getElementById('academic-calendar-dialog') as HTMLDialogElement | null;
+    const openBtn = document.getElementById('open-calendar-btn');
+    const dataEl = document.getElementById('calendario-data');
+    if (!dialog || !dataEl) return;
+
+    const eventos: EventoCalendario[] = JSON.parse(dataEl.textContent || '[]');
+
+    const monthView = document.getElementById('cal-month-view')!;
+    const listView = document.getElementById('cal-list-view')!;
+    const monthLabel = document.getElementById('cal-month-label')!;
+    const daysGrid = document.getElementById('cal-days-grid')!;
+    const eventsHeading = document.getElementById('cal-events-heading')!;
+    const monthEventsEl = document.getElementById('cal-month-events')!;
+    const clearDayBtn = document.getElementById('cal-clear-day')!;
+    const prevBtn = document.getElementById('cal-prev-month') as HTMLButtonElement;
+    const nextBtn = document.getElementById('cal-next-month') as HTMLButtonElement;
+    const todayBtn = document.getElementById('cal-today-btn')!;
+
+    const viewBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.cal-view-btn'));
+    const catBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.cal-cat-btn'));
+
+    const now = new Date();
+    const todayIso = toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
+    const initialYm = Math.min(MAX_YM, Math.max(MIN_YM, now.getFullYear() * 12 + now.getMonth()));
+
+    let currentYear = Math.floor(initialYm / 12);
+    let currentMonth = initialYm % 12;
+    let selectedDate: string | null = null;
+    let activeCategory: string = 'all';
+    let activeView: 'month' | 'list' = 'month';
+
+    function getFilteredEvents(): EventoCalendario[] {
+      if (activeCategory === 'all') return eventos;
+      return eventos.filter((e) => e.categoria === activeCategory);
+    }
+
+    function createEventCard(ev: EventoCalendario): HTMLElement {
+      const meta = CATEGORY_META[ev.categoria];
+      const article = document.createElement('article');
+      article.className = ev.destacado
+        ? 'rounded-xl border-2 border-unlu-green/50 bg-emerald-50/70 p-3.5 dark:border-unlu-green/70 dark:bg-emerald-950/35'
+        : 'rounded-xl border border-slate-200/90 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900/80';
+
+      const top = document.createElement('div');
+      top.className = 'flex flex-wrap items-center justify-between gap-2';
+
+      const badge = document.createElement('span');
+      badge.className = `inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ${meta.badge}`;
+      badge.textContent = meta.label;
+
+      const dateSpan = document.createElement('span');
+      dateSpan.className = 'font-mono text-[11.5px] font-semibold text-slate-600 dark:text-slate-300';
+      dateSpan.textContent = ev.fechasTexto;
+
+      top.append(badge, dateSpan);
+
+      const title = document.createElement('p');
+      title.className = ev.destacado
+        ? 'mt-2 text-sm font-bold text-slate-900 dark:text-white'
+        : 'mt-2 text-sm font-medium text-slate-800 dark:text-slate-100';
+      title.textContent = ev.actividad;
+
+      article.append(top, title);
+      return article;
+    }
+
+    function renderMonth() {
+      const filtered = getFilteredEvents();
+      const ym = currentYear * 12 + currentMonth;
+
+      monthLabel.textContent = `${MONTHS_ES[currentMonth]} ${currentYear}`;
+      prevBtn.disabled = ym <= MIN_YM;
+      nextBtn.disabled = ym >= MAX_YM;
+
+      daysGrid.innerHTML = '';
+
+      // Monday = 0 ... Sunday = 6
+      const firstDayJs = new Date(currentYear, currentMonth, 1).getDay();
+      const startOffset = (firstDayJs + 6) % 7;
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'h-11';
+        daysGrid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = toIsoDate(currentYear, currentMonth, day);
+        const dayEvents = filtered.filter((ev) => eventMatchesDate(ev, iso));
+        const uniqueCats = Array.from(new Set(dayEvents.map((e) => e.categoria))).slice(0, 3);
+
+        const isSelected = selectedDate === iso;
+        const isToday = iso === todayIso;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(isSelected));
+        btn.className = [
+          'flex h-11 cursor-pointer flex-col items-center justify-center rounded-lg border text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-unlu-green',
+          isSelected
+            ? 'border-unlu-green bg-unlu-green text-white shadow-xs'
+            : isToday
+              ? 'border-unlu-green/70 bg-emerald-50 text-unlu-green dark:bg-emerald-950/60 dark:text-emerald-300'
+              : dayEvents.length > 0
+                ? 'border-slate-200/80 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700'
+                : 'border-transparent text-slate-400 hover:bg-slate-100/70 dark:text-slate-500 dark:hover:bg-slate-800/50',
+        ].join(' ');
+
+        const num = document.createElement('span');
+        num.textContent = String(day);
+        btn.appendChild(num);
+
+        if (uniqueCats.length > 0) {
+          const dots = document.createElement('span');
+          dots.className = 'mt-0.5 flex items-center gap-0.5';
+          for (const cat of uniqueCats) {
+            const dot = document.createElement('span');
+            dot.className = `h-1.5 w-1.5 rounded-full ${isSelected ? 'bg-white' : CATEGORY_META[cat].dot}`;
+            dots.appendChild(dot);
+          }
+          btn.appendChild(dots);
+        }
+
+        btn.addEventListener('click', () => {
+          selectedDate = selectedDate === iso ? null : iso;
+          renderMonth();
+        });
+
+        daysGrid.appendChild(btn);
+      }
+
+      // Render right-side events list
+      monthEventsEl.innerHTML = '';
+      const visibleEvents = selectedDate
+        ? filtered.filter((ev) => eventMatchesDate(ev, selectedDate!))
+        : filtered.filter((ev) => eventMatchesMonth(ev, currentYear, currentMonth));
+
+      if (selectedDate) {
+        const [y, m, d] = selectedDate.split('-');
+        eventsHeading.textContent = `Actividades del ${Number(d)} de ${MONTHS_ES[Number(m) - 1]} de ${y} (${visibleEvents.length})`;
+        clearDayBtn.classList.remove('hidden');
+      } else {
+        eventsHeading.textContent = `Actividades en ${MONTHS_ES[currentMonth]} ${currentYear} (${visibleEvents.length})`;
+        clearDayBtn.classList.add('hidden');
+      }
+
+      if (visibleEvents.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400';
+        empty.textContent = 'No hay actividades registradas para esta selección.';
+        monthEventsEl.appendChild(empty);
+      } else {
+        for (const ev of visibleEvents) {
+          monthEventsEl.appendChild(createEventCard(ev));
+        }
+      }
+    }
+
+    function renderList() {
+      const filtered = getFilteredEvents();
+      listView.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400';
+        empty.textContent = 'No hay actividades en esta categoría.';
+        listView.appendChild(empty);
+        return;
+      }
+
+      for (const ev of filtered) {
+        listView.appendChild(createEventCard(ev));
+      }
+    }
+
+    function render() {
+      if (activeView === 'month') {
+        monthView.classList.remove('hidden');
+        listView.classList.add('hidden');
+        renderMonth();
+      } else {
+        monthView.classList.add('hidden');
+        listView.classList.remove('hidden');
+        renderList();
+      }
+    }
+
+    openBtn?.addEventListener('click', () => {
+      render();
+      dialog.showModal();
+    });
+
+    // Mandatory fallback for browsers without <dialog closedby="any"> (e.g. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const isInside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!isInside) dialog.close();
+      });
+    }
+
+    prevBtn.addEventListener('click', () => {
+      const ym = currentYear * 12 + currentMonth - 1;
+      if (ym < MIN_YM) return;
+      currentYear = Math.floor(ym / 12);
+      currentMonth = ym % 12;
+      selectedDate = null;
+      renderMonth();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const ym = currentYear * 12 + currentMonth + 1;
+      if (ym > MAX_YM) return;
+      currentYear = Math.floor(ym / 12);
+      currentMonth = ym % 12;
+      selectedDate = null;
+      renderMonth();
+    });
+
+    todayBtn.addEventListener('click', () => {
+      const ym = Math.min(MAX_YM, Math.max(MIN_YM, now.getFullYear() * 12 + now.getMonth()));
+      currentYear = Math.floor(ym / 12);
+      currentMonth = ym % 12;
+      selectedDate = ym === now.getFullYear() * 12 + now.getMonth() ? todayIso : null;
+      renderMonth();
+    });
+
+    clearDayBtn.addEventListener('click', () => {
+      selectedDate = null;
+      renderMonth();
+    });
+
+    for (const btn of viewBtns) {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.calView as 'month' | 'list';
+        activeView = view;
+        for (const b of viewBtns) {
+          b.setAttribute('aria-pressed', String(b.dataset.calView === view));
+        }
+        render();
+      });
+    }
+
+    for (const btn of catBtns) {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.calCat || 'all';
+        for (const b of catBtns) {
+          b.setAttribute('aria-pressed', String(b.dataset.calCat === activeCategory));
+        }
+        render();
+      });
+    }
+  }
+
+  initCalendarModal();
+</script>
