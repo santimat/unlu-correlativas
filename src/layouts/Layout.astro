@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import faviconUrl from '../assets/favicon.svg?url';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title?: string;
@@ -36,7 +37,10 @@ const {
     </script>
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-[#f8faf8] text-slate-900 antialiased selection:bg-unlu-green/20 selection:text-slate-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-unlu-green/35 dark:selection:text-white">
-    <slot />
+  <body class="flex min-h-screen flex-col bg-[#f8faf8] text-slate-900 antialiased selection:bg-unlu-green/20 selection:text-slate-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-unlu-green/35 dark:selection:text-white">
+    <div class="flex-1">
+      <slot />
+    </div>
+    <Footer />
   </body>
 </html>
